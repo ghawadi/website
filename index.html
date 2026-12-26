@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#04070f" />
+    <title>Ghawadi — Software, Apps & Digital Experiences</title>
+    <meta
+      name="description"
+      content="Ghawadi (غوادي) is a technology company building web platforms, iOS and Android apps, custom ERP and CRM software, and thoughtful UI/UX for ambitious organizations."
+    />
+    <meta name="author" content="Ghawadi" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://ghawadi.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ghawadi" />
+    <meta property="og:url" content="https://ghawadi.com/" />
+    <meta property="og:title" content="Ghawadi — We build software that feels alive." />
+    <meta
+      property="og:description"
+      content="Web platforms, mobile apps, custom ERP & CRM systems and UI/UX design — engineered by Ghawadi to move your business forward."
+    />
+    <meta property="og:image" content="https://ghawadi.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ghawadi — We build software that feels alive." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ghawadi — We build software that feels alive." />
+    <meta
+      name="twitter:description"
+      content="Web platforms, mobile apps, custom ERP & CRM systems and UI/UX design — engineered by Ghawadi."
+    />
+    <meta name="twitter:image" content="https://ghawadi.com/og-image.png" />
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var t = localStorage.getItem('ghawadi-theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          d.dataset.theme = t;
+          d.style.colorScheme = t;
+        } catch (e) {
+          d.dataset.theme = 'dark';
+        }
+        try {
+          var l = localStorage.getItem('ghawadi-lang');
+          if (l !== 'ar' && l !== 'en') {
+            l = (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+          }
+          d.lang = l;
+          d.dir = l === 'ar' ? 'rtl' : 'ltr';
+          if (l === 'ar') {
+            document.title = 'غوادي — برمجيات وتطبيقات وتجارب رقمية';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Ghawadi",
+        "alternateName": "غوادي",
+        "url": "https://ghawadi.com",
+        "logo": "https://ghawadi.com/logo-mark.svg",
+        "description": "A technology company providing web and mobile app development, custom software development (ERP & CRM), and UI/UX design.",
+        "email": "contact@ghawadi.com",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "contact@ghawadi.com",
+            "availableLanguage": ["Arabic", "English"]
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@ghawadi.com",
+            "availableLanguage": ["Arabic", "English"]
+          }
+        ],
+        "sameAs": ["https://github.com/ghawadi"],
+        "owns": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Tahbeer",
+            "alternateName": "تحبير",
+            "url": "https://tahbeer.ghawadi.com",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Maydan",
+            "alternateName": "ميدان",
+            "url": "https://maydan.ghawadi.com",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 32px; font-family: system-ui, sans-serif; line-height: 1.7">
+        <h1>Ghawadi · غوادي</h1>
+        <p>
+          We build software that feels alive — web platforms, iOS &amp; Android apps, custom ERP &amp; CRM
+          systems, and UI/UX design. Please enable JavaScript to explore the full experience.
+        </p>
+        <p dir="rtl" lang="ar">
+          نصنع برمجيات تنبض بالحياة — منصات ويب، تطبيقات iOS وأندرويد، أنظمة ERP وCRM مخصصة، وتصميم UI/UX.
+          يرجى تفعيل JavaScript لتجربة الموقع كاملة.
+        </p>
+        <p>Contact: <a href="mailto:contact@ghawadi.com">contact@ghawadi.com</a> · Support: <a href="mailto:support@ghawadi.com">support@ghawadi.com</a></p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

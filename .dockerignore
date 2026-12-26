@@ -1,0 +1,16 @@
+node_modules
+dist
+.git
+.gitignore
+.github
+.vscode
+.idea
+*.md
+!README.md
+.env
+.env.*
+*.log
+playwright-report
+test-results
+coverage
+.qa

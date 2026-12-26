@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Ghawadi — design tokens
+   Brand blue → cyan gradient, midnight surfaces, editorial Arabic typography.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Typography families (self-hosted via Fontsource) */
+  --font-display: 'Space Grotesk Variable', 'Alexandria Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-arabic-display: 'Alexandria Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Alexandria Variable', 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  /* Layout */
+  --container: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-y: clamp(88px, 10vw, 152px);
+  --header-h: 80px;
+
+  /* Radii */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 30px;
+  --radius-xl: 38px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+:root,
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #04070f;
+  --bg-2: #070c1a;
+  --bg-3: #0a1122;
+  --surface: rgba(11, 19, 38, 0.72);
+  --surface-solid: #0b1326;
+  --surface-2: rgba(18, 30, 58, 0.82);
+  --surface-3: #12203f;
+
+  --border: rgba(148, 178, 255, 0.14);
+  --border-strong: rgba(148, 178, 255, 0.27);
+  --border-soft: rgba(148, 178, 255, 0.08);
+
+  --text: #f3f6ff;
+  --text-soft: #b4c0dc;
+  --text-muted: #7a89aa;
+
+  --brand: #2f6dff;
+  --brand-2: #19c7f2;
+  --brand-3: #7c5cff;
+  --cyan: #5ee7ff;
+  --focus: #6fe9ff;
+  --accent-soft: rgba(47, 109, 255, 0.15);
+
+  --grad-text: linear-gradient(105deg, #94c5ff 0%, #62e9ff 48%, #b3bcff 100%);
+  --grad-brand: linear-gradient(100deg, #2f6dff 0%, #19c7f2 100%);
+
+  --hero-aurora-a: rgba(43, 103, 255, 0.5);
+  --hero-aurora-b: rgba(18, 184, 242, 0.3);
+  --hero-aurora-c: rgba(124, 92, 255, 0.24);
+  --grid-line: rgba(132, 168, 255, 0.075);
+
+  --header-bg: rgba(4, 7, 15, 0.72);
+  --header-bg-scrolled: rgba(5, 9, 19, 0.94);
+
+  --card-bg: linear-gradient(165deg, rgba(14, 24, 48, 0.9), rgba(7, 12, 26, 0.92));
+  --card-bg-hover: linear-gradient(165deg, rgba(18, 31, 62, 0.96), rgba(8, 14, 30, 0.96));
+  --product-card-bg: linear-gradient(150deg, rgba(13, 24, 48, 0.93), rgba(5, 10, 22, 0.96));
+  --support-card-bg: linear-gradient(160deg, rgba(14, 25, 49, 0.86), rgba(7, 12, 25, 0.92));
+  --stats-bg: linear-gradient(135deg, rgba(14, 29, 64, 0.94), rgba(6, 12, 27, 0.97));
+  --footer-bg: #03060d;
+
+  --btn-primary-bg: linear-gradient(135deg, #3ec9ff 0%, #5fe7ff 55%, #8db7ff 100%);
+  --btn-primary-fg: #031021;
+  --btn-primary-shadow: 0 12px 34px -12px rgba(46, 196, 255, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --btn-primary-shadow-hover: 0 18px 44px -12px rgba(46, 196, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --btn-invert-bg: #f4f8ff;
+  --btn-invert-fg: #061127;
+
+  --cursor-glow: rgba(75, 152, 255, 0.13);
+  --grain-opacity: 0.055;
+
+  --selection-bg: rgba(47, 109, 255, 0.42);
+  --selection-fg: #ffffff;
+
+  --shadow-card: 0 30px 80px -40px rgba(0, 0, 0, 0.78);
+  --shadow-soft: 0 16px 44px -24px rgba(0, 0, 0, 0.62);
+  --glow-card: 0 0 0 1px rgba(94, 231, 255, 0.08), 0 34px 90px -48px rgba(47, 109, 255, 0.6);
+
+  --ghawadi-mark-filter: drop-shadow(0 4px 14px rgba(47, 109, 255, 0.45));
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f5f7fc;
+  --bg-2: #edf2fb;
+  --bg-3: #e3ebf9;
+  --surface: rgba(255, 255, 255, 0.76);
+  --surface-solid: #ffffff;
+  --surface-2: rgba(255, 255, 255, 0.92);
+  --surface-3: #e8effb;
+
+  --border: rgba(15, 42, 94, 0.12);
+  --border-strong: rgba(15, 42, 94, 0.22);
+  --border-soft: rgba(15, 42, 94, 0.07);
+
+  --text: #071126;
+  --text-soft: #3d4f72;
+  --text-muted: #667795;
+
+  --brand: #1e57e6;
+  --brand-2: #0891c4;
+  --brand-3: #6d4aff;
+  --cyan: #089ec7;
+  --focus: #1e57e6;
+  --accent-soft: rgba(30, 87, 230, 0.09);
+
+  --grad-text: linear-gradient(105deg, #1a4fd6 0%, #0a8fc4 52%, #5b45dd 100%);
+  --grad-brand: linear-gradient(100deg, #1e57e6 0%, #0e9fd6 100%);
+
+  --hero-aurora-a: rgba(64, 124, 255, 0.24);
+  --hero-aurora-b: rgba(16, 181, 224, 0.2);
+  --hero-aurora-c: rgba(124, 92, 255, 0.15);
+  --grid-line: rgba(24, 58, 126, 0.075);
+
+  --header-bg: rgba(247, 250, 255, 0.78);
+  --header-bg-scrolled: rgba(249, 251, 255, 0.94);
+
+  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(244, 248, 255, 0.93));
+  --card-bg-hover: linear-gradient(165deg, #ffffff, #f1f6ff);
+  --product-card-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.97), rgba(241, 246, 255, 0.94));
+  --support-card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(241, 246, 255, 0.95));
+  --stats-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(234, 242, 255, 0.94));
+  --footer-bg: #edf2fb;
+
+  --btn-primary-bg: linear-gradient(135deg, #1a46c7 0%, #1c5ce2 100%);
+  --btn-primary-fg: #ffffff;
+  --btn-primary-shadow: 0 14px 34px -14px rgba(28, 92, 226, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --btn-primary-shadow-hover: 0 18px 42px -14px rgba(28, 92, 226, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --btn-invert-bg: #071126;
+  --btn-invert-fg: #f4f8ff;
+
+  --cursor-glow: rgba(37, 99, 235, 0.08);
+  --grain-opacity: 0.03;
+
+  --selection-bg: rgba(30, 87, 230, 0.22);
+  --selection-fg: #071126;
+
+  --shadow-card: 0 30px 80px -44px rgba(18, 45, 103, 0.28);
+  --shadow-soft: 0 16px 44px -26px rgba(18, 45, 103, 0.25);
+  --glow-card: 0 0 0 1px rgba(30, 87, 230, 0.05), 0 34px 90px -52px rgba(30, 87, 230, 0.38);
+
+  --ghawadi-mark-filter: drop-shadow(0 4px 12px rgba(30, 87, 230, 0.25));
+}
+
+/* Arabic swaps the display and body faces while keeping Arabic-Indic shaping intact. */
+html[lang='ar'] {
+  --font-display: 'Alexandria Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Alexandria Variable', system-ui, sans-serif;
+}
