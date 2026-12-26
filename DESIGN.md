@@ -332,7 +332,7 @@ A full interactive product would not be appropriate inside a marketing stage; th
   - `/assets/*`: one year + `Cache-Control: public, max-age=31536000, immutable`.
   - Root static assets (`svg`, `png`, `webmanifest`, `xml`, `txt`): seven days.
 - **Compression:** gzip level 6 for text/CSS/JS/JSON/SVG/woff2 above 1 KB.
-- **Security headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimal, `Cross-Origin-Opener-Policy: same-origin`, and a self-only CSP (`script-src/style-src 'self' 'unsafe-inline'` required by the inline theme bootstrap and Motion inline styles; `img-src 'self' data:` for the inlined SVG mark; `font-src 'self'`; `connect-src 'self'`; `object-src 'none'`; `frame-ancestors 'self'`). No external requests exist to allow.
+- **Security headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimal, `Cross-Origin-Opener-Policy: same-origin`, and a self-only CSP (`script-src/style-src 'self' 'unsafe-inline'` required by the inline theme bootstrap and Motion inline styles; `img-src 'self' data:` for the inlined SVG mark; `font-src 'self' data:` for the self-hosted faces plus tiny font subsets Vite inlines as data URIs; `connect-src 'self'`; `object-src 'none'`; `frame-ancestors 'self'`). No external requests exist to allow.
 - **Health check:** `GET /healthz` → `200 ok` (Docker `HEALTHCHECK` + Coolify).
 - **No runtime secrets/env:** static site; the only production concern is DNS/TLS and the Coolify deployment webhook.
 
