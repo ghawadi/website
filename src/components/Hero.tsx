@@ -2,17 +2,19 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpLeft, ArrowUpRight, Check, Play } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { filmDurationMs, formatTimecode } from '../lib/film';
 import { stripMarkers, tokenize } from '../lib/text';
 import { HeroStage } from './HeroStage';
 import { ParticleField } from './ParticleField';
 
 type HeroProps = {
   ready: boolean;
+  onWatchFilm: () => void;
 };
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
-export function Hero({ ready }: HeroProps) {
+export function Hero({ ready, onWatchFilm }: HeroProps) {
   const { t, lang, isRTL, theme } = useApp();
   const heroRef = useRef<HTMLElement>(null);
 
@@ -23,11 +25,13 @@ export function Hero({ ready }: HeroProps) {
   const copyY = useTransform(scrollYProgress, [0, 1], [0, 86]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
   const stageY = useTransform(scrollYProgress, [0, 1], [0, 54]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const cueOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
 
   const titleLines = t.hero.titleLines;
   const DirectionalUpRight = isRTL ? ArrowUpLeft : ArrowUpRight;
   const tags = [t.marquee[0], t.marquee[1], t.marquee[2], t.marquee[5]];
+  const runtime = formatTimecode(filmDurationMs(t.film.scenes.length));
 
   let wordIndex = 0;
 
@@ -42,6 +46,7 @@ export function Hero({ ready }: HeroProps) {
       </div>
 
       <ParticleField theme={theme} density={92} className="hero-particles" />
+      <div className="hero-vignette" aria-hidden="true" />
 
       <div className="container hero-inner">
         <motion.div className="hero-copy" style={{ y: copyY, opacity: copyOpacity }}>
@@ -112,12 +117,15 @@ export function Hero({ ready }: HeroProps) {
               <span>{t.hero.primaryCta}</span>
               <DirectionalUpRight size={18} strokeWidth={2.2} />
             </a>
-            <a href="#products" className="btn btn-ghost btn-lg">
+            <button type="button" className="btn btn-ghost btn-lg hero-film-btn" onClick={onWatchFilm}>
               <span className="btn-play" aria-hidden="true">
                 <Play size={13} fill="currentColor" strokeWidth={0} />
               </span>
-              <span>{t.hero.secondaryCta}</span>
-            </a>
+              <span>{t.film.watch}</span>
+              <span className="hero-film-time" dir="ltr">
+                {runtime}
+              </span>
+            </button>
           </motion.div>
 
           <motion.ul
@@ -135,7 +143,10 @@ export function Hero({ ready }: HeroProps) {
           </motion.ul>
         </motion.div>
 
-        <motion.div className="hero-stage-wrap" style={{ y: stageY }}>
+        <motion.div
+          className="hero-stage-wrap"
+          style={{ y: stageY, scale: stageScale, transformOrigin: 'center top' }}
+        >
           <HeroStage ready={ready} />
         </motion.div>
       </div>

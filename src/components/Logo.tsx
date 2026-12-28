@@ -1,5 +1,5 @@
 import type { MouseEvent as ReactMouseEvent } from 'react';
-import logoMark from '../assets/logo-mark.svg';
+import logoMark from '../../brand/logo-mark.svg';
 import { scrollToTop } from '../lib/smoothScroll';
 
 type LogoMarkProps = {

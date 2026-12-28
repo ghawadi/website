@@ -53,28 +53,6 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav className="footer-col" aria-label={t.footer.products}>
-            <h3>{t.footer.products}</h3>
-            <ul>
-              {t.products.items.map((product) => (
-                <li key={product.id}>
-                  <a
-                    href={product.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${product.name} (${t.a11y.opensInNewTab})`}
-                  >
-                    <span>{product.name}</span>
-                    <span className="footer-native" lang="ar">
-                      {product.nativeName}
-                    </span>
-                    <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
           <div className="footer-col footer-col--connect">
             <h3>{t.footer.connect}</h3>
             <ul>

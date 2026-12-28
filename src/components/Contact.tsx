@@ -70,7 +70,6 @@ export function Contact() {
   const support = t.contact.support;
   const projectMailto = buildMailto(CONTACT_EMAIL, project.mailSubject, t.contact.topicGreeting);
   const supportMailto = buildMailto(SUPPORT_EMAIL, support.mailSubject);
-  const products = t.products.items;
 
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
@@ -96,6 +95,7 @@ export function Contact() {
           titleId="contact-title"
           align="center"
           className="contact-heading"
+          scene="05"
         />
 
         <div className="contact-cards">
@@ -181,31 +181,31 @@ export function Contact() {
                 <span>{support.send}</span>
               </a>
 
-              <div className="contact-products">
-                <span className="contact-products-label" aria-hidden="true">
-                  <Spark size={12} />
-                  {support.label}
-                </span>
-                <div className="contact-product-links">
-                  {products.map((product) => (
-                    <a
-                      key={product.id}
-                      href={product.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`contact-product-link contact-product-link--${product.id}`}
-                      aria-label={`${product.name} — ${product.urlLabel} (${t.a11y.opensInNewTab})`}
-                    >
-                      <span className="contact-product-dot" aria-hidden="true" />
-                      <span dir="ltr">{product.name}</span>
-                      <Arrow size={14} strokeWidth={2.1} aria-hidden="true" />
-                    </a>
+              <div className="contact-support-topics">
+                <span className="contact-support-topics-label">{support.topicsLabel}</span>
+                <ul>
+                  {support.topics.map((topic) => (
+                    <li key={topic}>
+                      <span className="contact-support-topic-icon" aria-hidden="true">
+                        <Check size={11} strokeWidth={3} />
+                      </span>
+                      {topic}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </article>
           </Reveal>
         </div>
+
+        <Reveal className="contact-creditline" delay={0.08}>
+          <span className="contact-creditline-rule" aria-hidden="true" />
+          <span className="contact-creditline-mark" aria-hidden="true">
+            <Spark size={11} />
+          </span>
+          <span>{t.film.production}</span>
+          <span className="contact-creditline-rule" aria-hidden="true" />
+        </Reveal>
 
         <Reveal className="contact-signature" delay={0.12}>
           <span className="contact-signature-line" aria-hidden="true" />

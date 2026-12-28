@@ -10,7 +10,6 @@ import {
   Settings,
   Smartphone,
   Sparkles,
-  Zap,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { LogoMark } from './Logo';
@@ -204,62 +203,6 @@ export function HeroStage({ ready }: HeroStageProps) {
           </div>
         </div>
 
-        {/* Mobile quiz app */}
-        <div className="hero-phone" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-          <div className="hp-frame">
-            <span className="hp-notch" />
-            <div className="hp-screen">
-              <div className="hp-top">
-                <span className="hp-brand" dir="ltr">
-                  <i>✦</i>
-                  Maydan
-                </span>
-                <span className="hp-live">
-                  <i />
-                  {stage.live}
-                </span>
-              </div>
-
-              <div className="hp-score">
-                <div className="hp-team hp-team--a">
-                  <span className="hp-team-dot" />
-                  <span className="hp-team-name">{stage.phone.teamA}</span>
-                  <b>320</b>
-                </div>
-                <span className="hp-timer">07</span>
-                <div className="hp-team hp-team--b">
-                  <b>280</b>
-                  <span className="hp-team-name">{stage.phone.teamB}</span>
-                  <span className="hp-team-dot" />
-                </div>
-              </div>
-
-              <div className="hp-quiz">
-                <span className="hp-quiz-label">{stage.phone.quiz}</span>
-                <p className="hp-question">{stage.phone.question}</p>
-                <div className="hp-options">
-                  {stage.phone.options.map((option, index) => (
-                    <span className={`hp-option ${index === 2 ? 'is-correct' : ''}`} key={option}>
-                      <span className="hp-option-key" dir="ltr">
-                        {'ABCD'[index]}
-                      </span>
-                      <span className="hp-option-text">{option}</span>
-                      {index === 2 ? <Check className="hp-option-check" /> : null}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="hp-super">
-                <span className="hp-super-label">{stage.phone.super}</span>
-                <span className="hp-super-bar">
-                  <i />
-                </span>
-                <Zap className="hp-super-icon" />
-              </div>
-            </div>
-          </div>
-        </div>
       </motion.div>
     </motion.div>
   );

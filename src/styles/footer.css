@@ -27,7 +27,7 @@
 .footer-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1.9fr 0.8fr 1.1fr 0.9fr 1.2fr;
+  grid-template-columns: 1.9fr 0.85fr 1.25fr 1.35fr;
   align-items: start;
   gap: clamp(24px, 3.6vw, 52px);
 }
@@ -141,14 +141,6 @@ html[lang='ar'] .footer-col li a {
   color: var(--cyan);
 }
 
-.footer-native {
-  margin-inline-start: 2px;
-  color: var(--text-muted);
-  font-family: 'Alexandria Variable', 'IBM Plex Sans Arabic', sans-serif;
-  font-size: 0.92em;
-  font-weight: 500;
-}
-
 .footer-email {
   font-family: 'Space Grotesk Variable', sans-serif !important;
   font-size: 0.8rem !important;
@@ -233,7 +225,7 @@ html[lang='ar'] .footer-top {
 
 @media (max-width: 1080px) {
   .footer-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 38px;
   }
 

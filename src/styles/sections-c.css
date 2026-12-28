@@ -470,16 +470,14 @@ html[lang='ar'] .contact-topic-list a {
   color: #8fecff;
 }
 
-.contact-products {
+.contact-support-topics {
   margin-top: auto;
   padding-top: 30px;
 }
 
-.contact-products-label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 10px;
+.contact-support-topics-label {
+  display: block;
+  margin-bottom: 11px;
   color: var(--text-muted);
   font-family: var(--font-display);
   font-size: 0.67rem;
@@ -489,7 +487,7 @@ html[lang='ar'] .contact-topic-list a {
   text-transform: uppercase;
 }
 
-html[lang='ar'] .contact-products-label {
+html[lang='ar'] .contact-support-topics-label {
   font-family: var(--font-arabic);
   font-size: 0.78rem;
   font-weight: 500;
@@ -497,59 +495,83 @@ html[lang='ar'] .contact-products-label {
   text-transform: none;
 }
 
-.contact-products-label svg {
-  color: var(--cyan);
-}
-
-.contact-product-links {
+.contact-support-topics ul {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.contact-product-link {
+.contact-support-topics li {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 12px;
+  padding: 7px 12px 7px 8px;
   border: 1px solid var(--border);
   border-radius: 99px;
   background: var(--surface);
-  color: var(--text);
-  font-size: 0.82rem;
+  color: var(--text-soft);
+  font-size: 0.8rem;
   font-weight: 600;
-  line-height: 1.4;
-  transition:
-    border-color 0.25s ease,
-    background-color 0.25s ease,
-    transform 0.25s var(--ease-out);
+  line-height: 1.5;
 }
 
-.contact-product-link:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-2);
-  transform: translateY(-1px);
+html[lang='ar'] .contact-support-topics li {
+  padding: 6px 10px 6px 7px;
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 
-.contact-product-link svg {
-  color: var(--text-muted);
-}
-
-.contact-product-dot {
-  width: 7px;
-  height: 7px;
+.contact-support-topic-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
   flex: none;
   border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--brand-2);
 }
 
-.contact-product-link--tahbeer .contact-product-dot {
-  background: #149c8a;
-  box-shadow: 0 0 8px rgba(20, 156, 138, 0.6);
+html[data-theme='dark'] .contact-support-topic-icon {
+  color: var(--cyan);
 }
 
-.contact-product-link--maydan .contact-product-dot {
-  background: #8b6cff;
-  box-shadow: 0 0 8px rgba(139, 108, 255, 0.6);
+.contact-creditline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(32px, 4vw, 48px);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+html[lang='ar'] .contact-creditline {
+  font-family: var(--font-arabic);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+.contact-creditline-rule {
+  width: min(64px, 9vw);
+  height: 1px;
+  flex: none;
+  background: var(--border-strong);
+}
+
+.contact-creditline-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--cyan);
 }
 
 .contact-signature {
@@ -557,7 +579,7 @@ html[lang='ar'] .contact-products-label {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-top: clamp(34px, 4.5vw, 54px);
+  margin-top: clamp(10px, 1.4vw, 16px);
   color: var(--text-muted);
   font-family: var(--font-display);
   font-size: 0.74rem;
@@ -738,7 +760,13 @@ html[lang='ar'] .contact-signature {
 
 @media (max-width: 600px) {
   .manifesto-top {
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 26px;
+  }
+
+  .manifesto-top-right {
+    gap: 10px;
   }
 
   .manifesto-statement {
@@ -940,12 +968,28 @@ html[lang='ar'] .contact-signature {
   }
 
   .contact-topics,
-  .contact-products {
+  .contact-support-topics {
     padding-top: 25px;
+  }
+
+  .contact-creditline {
+    gap: 8px;
+    margin-top: 28px;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+  }
+
+  html[lang='ar'] .contact-creditline {
+    font-size: 0.7rem;
+  }
+
+  .contact-creditline-rule {
+    width: min(28px, 7vw);
   }
 
   .contact-signature {
     gap: 10px;
+    margin-top: 8px;
     font-size: 0.68rem;
   }
 

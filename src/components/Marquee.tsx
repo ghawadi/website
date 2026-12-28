@@ -12,6 +12,8 @@ export function Marquee({ items, className = '' }: MarqueeProps) {
 
   return (
     <div className={`marquee ${className}`} role="region" aria-label={items.join(' · ')}>
+      <span className="marquee-perf marquee-perf--top" aria-hidden="true" />
+      <span className="marquee-perf marquee-perf--bottom" aria-hidden="true" />
       <div className="marquee-track" dir="ltr" key={lang}>
         {[0, 1].map((group) => (
           <div className="marquee-group" key={group} aria-hidden={group === 1 ? 'true' : undefined}>

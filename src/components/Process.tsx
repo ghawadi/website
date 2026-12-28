@@ -335,6 +335,7 @@ export function Process() {
           title={t.process.title}
           description={t.process.description}
           titleId="process-title"
+          scene="04"
         />
 
         <div className="process-shell">
