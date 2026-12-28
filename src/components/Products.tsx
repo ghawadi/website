@@ -1,15 +1,8 @@
 import { useRef } from 'react';
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type MotionStyle,
-} from 'motion/react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpLeft, ArrowUpRight, Check } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type { Copy } from '../i18n';
-import { useMediaQuery } from '../lib/useMediaQuery';
 import { MaydanMockup } from './MaydanMockup';
 import { Reveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
@@ -17,15 +10,7 @@ import { TahbeerMockup } from './TahbeerMockup';
 
 type Product = Copy['products']['items'][number];
 
-function ProductShowcase({
-  item,
-  index,
-  stackStyle,
-}: {
-  item: Product;
-  index: number;
-  stackStyle?: MotionStyle;
-}) {
+function ProductShowcase({ item, index }: { item: Product; index: number }) {
   const { t, isRTL } = useApp();
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -40,7 +25,7 @@ function ProductShowcase({
       y={46}
       duration={1}
     >
-      <motion.article ref={ref} className={`product-card product-card--${item.id}`} style={stackStyle}>
+      <article ref={ref} className={`product-card product-card--${item.id}`}>
         <div className="product-aura" aria-hidden="true" />
 
         <div className="product-copy">
@@ -49,10 +34,6 @@ function ProductShowcase({
               {item.number}
             </span>
             <span className="product-category">{item.category}</span>
-            <span className="product-premiere">
-              <i aria-hidden="true" />
-              {t.film.premiere}
-            </span>
           </div>
 
           <h3 className="product-name">
@@ -110,23 +91,13 @@ function ProductShowcase({
             {item.id === 'tahbeer' ? <TahbeerMockup /> : <MaydanMockup />}
           </div>
         </motion.div>
-      </motion.article>
+      </article>
     </Reveal>
   );
 }
 
 export function Products() {
   const { t } = useApp();
-  const listRef = useRef<HTMLDivElement>(null);
-  const stacked = useMediaQuery(
-    '(min-width: 1180px) and (min-height: 820px) and (prefers-reduced-motion: no-preference)',
-  );
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start start', 'end end'] });
-  const firstScale = useTransform(scrollYProgress, [0.34, 0.62], [1, 0.9]);
-  const firstOpacity = useTransform(scrollYProgress, [0.34, 0.62], [1, 0.58]);
-  const stackStyle: MotionStyle | undefined = stacked
-    ? { scale: firstScale, opacity: firstOpacity, transformOrigin: 'center top' }
-    : undefined;
 
   return (
     <section id="products" className="section products" aria-labelledby="products-title">
@@ -136,18 +107,11 @@ export function Products() {
           title={t.products.title}
           description={t.products.description}
           titleId="products-title"
-          scene="03"
         />
 
-        <div className="products-list" ref={listRef}>
+        <div className="products-list">
           {t.products.items.map((item, index) => (
-            <div className="product-slot" key={item.id}>
-              <ProductShowcase
-                item={item}
-                index={index}
-                stackStyle={index === 0 ? stackStyle : undefined}
-              />
-            </div>
+            <ProductShowcase key={item.id} item={item} index={index} />
           ))}
         </div>
       </div>

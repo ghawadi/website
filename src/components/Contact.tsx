@@ -95,7 +95,6 @@ export function Contact() {
           titleId="contact-title"
           align="center"
           className="contact-heading"
-          scene="05"
         />
 
         <div className="contact-cards">
@@ -197,15 +196,6 @@ export function Contact() {
             </article>
           </Reveal>
         </div>
-
-        <Reveal className="contact-creditline" delay={0.08}>
-          <span className="contact-creditline-rule" aria-hidden="true" />
-          <span className="contact-creditline-mark" aria-hidden="true">
-            <Spark size={11} />
-          </span>
-          <span>{t.film.production}</span>
-          <span className="contact-creditline-rule" aria-hidden="true" />
-        </Reveal>
 
         <Reveal className="contact-signature" delay={0.12}>
           <span className="contact-signature-line" aria-hidden="true" />

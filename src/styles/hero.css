@@ -94,18 +94,6 @@
   pointer-events: none;
 }
 
-.hero-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(ellipse 80% 75% at 50% 44%, transparent 48%, rgba(1, 4, 12, 0.55) 100%);
-  pointer-events: none;
-}
-
-html[data-theme='light'] .hero-vignette {
-  background: radial-gradient(ellipse 80% 75% at 50% 44%, transparent 55%, rgba(8, 20, 50, 0.1) 100%);
-}
-
 .hero-bottom-fade {
   position: absolute;
   inset-inline: 0;
@@ -222,29 +210,6 @@ html[lang='ar'] .hero-sub {
   flex-wrap: wrap;
   gap: 13px;
   margin-top: clamp(26px, 4vh, 36px);
-}
-
-.hero-film-btn {
-  gap: 0.7rem;
-}
-
-.hero-film-time {
-  margin-inline-start: 2px;
-  padding: 3px 8px;
-  border: 1px solid var(--border);
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.06);
-  font-family: 'Space Grotesk Variable', sans-serif;
-  font-size: 0.66rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-  color: var(--text-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-html[data-theme='light'] .hero-film-time {
-  background: rgba(7, 17, 38, 0.05);
 }
 
 .hero-tags {
@@ -406,7 +371,7 @@ html[data-theme='light'] .stage-halo {
   position: relative;
   z-index: 1;
   width: 100%;
-  aspect-ratio: 1.16 / 1;
+  aspect-ratio: 1.07 / 1;
   transform-style: flat;
   will-change: transform;
 }
@@ -503,10 +468,10 @@ html[lang='ar'] .float-chip--platforms {
   width: 93%;
   overflow: hidden;
   border: 1px solid rgba(160, 194, 255, 0.2);
-  border-radius: 20px;
+  border-radius: 18px;
   background: #081123;
   box-shadow:
-    0 44px 96px -34px rgba(2, 6, 18, 0.88),
+    0 40px 90px -32px rgba(2, 6, 18, 0.85),
     0 0 0 1px rgba(255, 255, 255, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
   container-type: inline-size;
@@ -1132,7 +1097,7 @@ html[lang='ar'] .hw-card-head {
   }
 
   .hero-stage {
-    max-width: 560px;
+    max-width: 600px;
     margin-inline: auto;
     padding-block: 30px 16px;
   }

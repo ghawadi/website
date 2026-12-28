@@ -231,7 +231,6 @@ export function Services() {
           title={t.services.title}
           description={t.services.description}
           titleId="services-title"
-          scene="02"
         />
 
         <div className="services-grid">

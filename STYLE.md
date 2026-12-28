@@ -28,14 +28,14 @@ The visual language of **Ghawadi (غوادي)**: a cinematic, engineering-led te
 
 | Asset | Usage | Notes |
 | --- | --- | --- |
-| `brand/logo.jpeg` | Original raster reference | Light background; confirms intended orientation (spark top-right, cloud/code stroke bottom-left, cyan “C” right) |
+| `brand/logo.jpeg` | Original raster reference | Confirms intended orientation (spark top-right, cloud/code stroke bottom-left, cyan “C” right) |
 | `brand/logo.svg` | Original vector source | Paths are stored in an inverted-Y coordinate system (`translate(0 2048) scale(0.1 -0.1)`) — the transform must be applied |
-| `brand/logo-mark.svg` | Header, footer, preloader, film finale, mockups, hub icon (imported by React) | Transparent corrected mark, gradient `#3D78FF → #289AF5 → #4FE2FF`, cropped `viewBox="455 560 1135 920"` with the original transform applied |
-| `brand/favicon.svg` → `public/favicon.svg` | Browser tab, PWA source (generated) | Corrected mark in bright blue→cyan on a rounded midnight tile (`#0B1838 → #040915`, radius 116 on 512) with a top-right glow |
+| `brand/logo-mark.svg` | Header, footer, preloader, mockups, hub icon (imported by React) | Transparent corrected mark, gradient `#3D78FF → #289AF5 → #4FE2FF`, cropped `viewBox="455 560 1135 920"` with the original transform applied |
+| `brand/favicon.svg` → `public/favicon.svg` | Browser tab, PWA source (generated) | Mark in bright blue→cyan on a rounded midnight tile (`#0B1838 → #040915`, radius 116 on 512) with a top-right glow |
 | `public/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Manifest / iOS (generated) | Rasterised from `brand/favicon.svg` by `npm run icons` |
-| `public/og-image.png` | Social sharing (generated) | 1200×630 dark film-themed card: corrected mark, English headline + Arabic tagline, “Watch the film” + “Lights. Camera. Code.” chips, no product names |
+| `public/og-image.png` | Social sharing (generated) | 1200×630 dark cinematic card: corrected mark, English headline + Arabic tagline, neutral service chips (no product names) |
 
-**Orientation:** never mirror, rotate or flip the mark. Earlier builds ignored the source SVG’s vertical flip because the parent transform was dropped; `brand/logo-mark.svg` and `brand/favicon.svg` now wrap the original paths in their transform. In RTL layouts the lockup is **not** mirrored — it remains `dir="ltr"`.
+**Orientation:** never mirror, rotate or flip the mark. The original SVG stores its paths vertically inverted; `brand/logo-mark.svg` and `brand/favicon.svg` wrap the paths in `translate(0 2048) scale(0.1 -0.1)` to restore the reference artwork. In RTL layouts the lockup is **not** mirrored — it remains `dir="ltr"`.
 
 **Lockup (`Brand` component):** mark (48×40 desktop; 36×31 ≤600 px; 34×29 ≤420 px) + `Ghawadi` in Space Grotesk 700 (1.36rem, tracking −0.04em) + vertical divider + `غوادي` in Alexandria 600 (0.95rem, `--text-soft`). The lockup itself is always `dir="ltr"` so the mark stays to the left of the names even on RTL pages. In the header on RTL pages the whole lockup sits on the right; the Arabic suffix stays attached to the wordmark. Under 420 px the Arabic suffix is hidden to protect header space.
 
@@ -50,12 +50,11 @@ The visual language of **Ghawadi (غوادي)**: a cinematic, engineering-led te
 | | English | العربية |
 | --- | --- | --- |
 | Personality | Assured studio director: vivid, concise, active verbs | واثق ودافئ وعملي؛ جمل قصيرة تبدأ بفكرة واضحة |
-| Film voice | Short cinematic lines: “Every idea starts in the dark.” | جمل سينمائية قصيرة: «كل فكرة تبدأ في الظلام.» |
 | Headlines | Metaphor with restraint: “We build software that feels alive.” | «نصنع برمجياتٍ تنبض بالحياة.» |
 | Service copy | Concrete outcomes, no buzzword soup | نتائج ملموسة بلا حشو |
-| Products | Named only inside the “Our products” section — Latin name + Arabic alongside (Tahbeer تحبير · Maydan ميدان). Never in hero, support card, footer, film, JSON-LD or OG card | أسماء المنتجات تظهر فقط في قسم «منتجاتنا» مع الاسم اللاتيني والعربي |
+| Products | Named only inside the “Our products” section — Latin name + Arabic alongside (Tahbeer تحبير · Maydan ميدان). Never in hero, support card, footer, JSON-LD or OG card | أسماء المنتجات تظهر فقط في قسم «منتجاتنا» مع الاسم اللاتيني والعربي |
 | Support | Generic and welcoming: “Need a hand with one of our products?” with help topics, no product names | عام ومرحّب: «هل تحتاج مساعدة في أحد منتجاتنا؟» مع مواضيع مساعدة بلا أسماء منتجات |
-| CTAs | “Start your project”, “Watch the film”, “Discuss this service” | «ابدأ مشروعك»، «شاهد الفيلم»، «تحدّث إلينا عن هذه الخدمة» |
+| CTAs | “Start your project”, “Explore our products”, “Discuss this service” | «ابدأ مشروعك»، «استكشف منتجاتنا»، «تحدّث إلينا عن هذه الخدمة» |
 | Errors / edge states | Calm, helpful, no blame | هادئ ومفيد |
 
 **Copy rules**
@@ -66,8 +65,7 @@ The visual language of **Ghawadi (غوادي)**: a cinematic, engineering-led te
 - Accent phrases in copy are marked with `*asterisks*` for gradient emphasis; use sparingly (one phrase per heading or paragraph).
 - Sentence case for English headings; no ALL CAPS except small tracking labels (section labels, chips, eyebrows).
 - Em dashes are welcome in English; Arabic uses spacing around `—` similarly but avoids dense punctuation.
-- Film scene kickers and HUD counters are bilingual (`Scene 02 — Design` / `المشهد 02 — التصميم`); digits and slashes inside Arabic HUDs are isolated with `dir="ltr"`.
-- Product names are written only inside the Products section copy and its previews. The film, hero, support card, footer, JSON-LD and social card stay product-agnostic.
+- Product names are written only inside the Products section copy and previews; the hero, support card, footer, JSON-LD and social card stay product-agnostic.
 - Official product taglines (inside Products only):
   - Tahbeer EN: “Authentic voices, carefully curated.” · AR: «صوتٌ يُروى بإسناد، ومكتبةٌ تُنتقى بعناية.»
   - Maydan EN: “Turn any quiz into a living arena.” · AR: «حوّل أي اختبار إلى ميدان حيّ.»
@@ -143,7 +141,7 @@ Light-theme product card accents: `--product-accent: #0c7a6e`, `--product-accent
 
 Light-theme product card accents: `--product-accent: #5b3fe0`, `--product-accent-2: #0c7d68`. Dark-theme: `#a58fff`, `#4ce3b4`.
 
-**Always-dark zones:** hero workspace, service visuals, product stages, process monitor/scenes, product mockups, the film-strip marquee, the film player and the Cinema HUD retain their dark palettes in both site themes. Only surrounding cards, copy and page-level backgrounds switch.
+**Always-dark zones:** hero workspace, service visuals, product stages, process monitor/scenes and all product mockups retain their dark palettes in both site themes. Only surrounding cards and page copy switch.
 
 ---
 
@@ -189,9 +187,9 @@ Arabic swaps `--font-display` and `--font-body` on `html[lang='ar']`. Latin-only
 ## 6. Layout, spacing & elevation
 
 - **Container:** `max-width: 1280px` content + `--gutter: clamp(20px, 4vw, 48px)` padding each side.
-- **Section rhythm:** `--section-y: clamp(88px, 10vw, 152px)` vertical padding. Manifesto/contact use custom spacing; the pinned manifesto occupies 190vh on desktop (5, 10, 12). Product premieres stack stickily only at ≥1180×820.
+- **Section rhythm:** `--section-y: clamp(88px, 10vw, 152px)` vertical padding. Manifesto/contact use slightly larger custom clamps.
 - **Header height:** `--header-h: 80px` (72 px ≤ 600 px). Section anchors land 84 px below viewport top.
-- **Grid patterns:** hero 1.06fr / 0.94fr (single column ≤ 980 px); services 3 columns → 1 column (≤ 980 px); products 0.92fr / 1.08fr alternating → single column (≤ 1080 px); film player 1.02fr / 0.98fr alternating (single column inside ≤760 px container); stats 4 → 2 columns (≤ 860 px); contact cards 1.12fr / 0.88fr → single column (≤ 980 px); footer 4 columns → brand row + 3 columns (≤ 1080 px) → 2 columns (≤ 720 px) → 1 column (≤ 380 px).
+- **Grid patterns:** hero 1.06fr / 0.94fr (single column ≤ 980 px); services 3 columns → 1 column (≤ 980 px); products 0.92fr / 1.08fr alternating → single column (≤ 1080 px); stats 4 → 2 columns (≤ 860 px); contact cards 1.12fr / 0.88fr → single column (≤ 980 px); footer 4 columns → brand row + 3 columns (≤ 1080 px) → 2 columns (≤ 720 px) → 1 column (≤ 380 px).
 - **Radii:** buttons/chips `999px`; inputs/small cards 14–18 px; standard cards 26–28 px; product cards clamp up to 40 px; contact cards up to 34 px; process monitor 30 px; product stage 30 px; mockup browser 2.6cqw.
 - **Shadows:** soft ambient, never harsh. Key tokens: `--shadow-soft` (`0 16px 44px -24px rgba(0,0,0,.62)`), `--shadow-card` (`0 30px 80px -40px rgba(0,0,0,.78)`), `--glow-card` (cyan inset ring + blue bloom). In light mode shadows use blue-tinted low-opacity values.
 - **Glass:** translucent surfaces use `backdrop-filter` (unprefixed only in source; the build adds the `-webkit-` prefix). Never place low-contrast text over busy glass.
@@ -205,23 +203,22 @@ Arabic swaps `--font-display` and `--font-body` on `html[lang='ar']`. Latin-only
 | Variant | Spec | Use |
 | --- | --- | --- |
 | `.btn-primary` | Gradient fill (cyan→periwinkle on dark, royal blue on light), pill radius, sheen sweep pseudo-element, shadow; hover lifts 2 px, arrow nudges diagonally | Main conversions (“Start your project”, “Send an email”, header CTA) |
-| `.btn-ghost` | Glass surface, 1 px strong border, play disc (`.btn-play`) with gradient fill | Secondary hero CTA (“Watch the film” with `.hero-film-time` runtime pill `00:23`), film replay buttons |
+| `.btn-ghost` | Glass surface, 1 px strong border, play disc (`.btn-play`) with gradient fill | Secondary hero CTA (“Explore our products”) |
 | `.btn-invert` | Inverted neutral (`#f4f8ff` dark / `#071126` light) | Product links on cards, independent of product accent |
 | `.btn-outline` | Transparent, strong border, accent hover fill | Support card (“Contact support”) |
 | Sizes | `.btn-sm` min 40 px; default min 46 px; `.btn-lg` min 54 px; `.btn-block` 100% | — |
 
-All buttons: `min-height` target, 999 px radius, 700 weight in English / 600 in Arabic, `transition 0.35s var(--ease-out)` for lift/glow, focus-visible outline 2 px `--focus` offset 3 px. Inside the dark project card **and inside the always-dark film player**, `.btn-primary` is pinned to the dark-theme cyan gradient with navy text in both themes; film ghost buttons use fixed dark-glass colours.
+All buttons: `min-height` target, 999 px radius, 700 weight in English / 600 in Arabic, `transition 0.35s var(--ease-out)` for lift/glow, focus-visible outline 2 px `--focus` offset 3 px. Inside the dark project card, `.btn-primary` is pinned to the dark-theme cyan gradient with navy text in both themes.
 
 ### 7.2 Section label & heading
 
-- Label row (`.section-heading-top`): section label left (start) + cinematic `.scene-slate` right (end) — a glass pill with blinking coral dot, `Scene NN`, hairline rule and `Take 01` (`مشهد 02 — اللقطة 01` in Arabic). Scenes: 01 manifest, 02 services, 03 products, 04 process, 05 contact. Centred headings centre the slate with the label.
 - Label: hairline gradient rule (30 px wide, fading from transparent to cyan) + text in muted colour, uppercase 0.16em tracking (English). Centred variant uses a solid cyan rule.
 - `SplitText` heading: accented phrases gradient-filled; each word masked (`overflow: hidden`) and animated from `y: 118%, rotate: 3°` with index-based delay (`delay + index × 0.045 s`, 0.9 s expo-out), triggered by the parent wrapper entering the viewport (`amount: 0.3`, once).
 - Section heading block max-width 900 px; description max-width 650 px, 1.8 line-height.
 
 ### 7.3 Header & navigation
 
-- Fixed, 80 px tall, full-width container. Transparent at top; scrolled state: 96% opaque backdrop colour (`--header-bg-scrolled`), blur(18px) saturate(150%), hairline bottom border. The film strip/marquee deliberately contrasts against it as a dark cinema band in both themes.
+- Fixed, 80 px tall, full-width container. Transparent at top; scrolled state: 94% opaque backdrop colour, blur(18px) saturate(150%), hairline bottom border.
 - Desktop nav: pill links, 0.9rem / 600, 8×14 px padding. Hover/active uses `--accent-soft` fill; active adds a 1 px inset ring + 4 px cyan dot under the label.
 - Controls: language switch (3 px padded pill, 32 px tall buttons, active = inverted pill), 40 px circular theme toggle with rotate/fade icon transition, 40 px header CTA, 40 px menu button (≤ 980 px).
 - Scroll progress: 2 px gradient bar at the bottom edge, spring-smoothed, origin flips for RTL.
@@ -247,12 +244,11 @@ All buttons: `min-height` target, 999 px radius, 700 weight in English / 600 in 
 
 ### 7.6 Product stories
 
-- Full-width card (radius up to 40 px) with accent variables per product. Alternating layout: copy on one side, visual on the other; DOM order always copy → visual, so mobile stacks copy first.
-- Copy stack: index pill + uppercase category + **Premiere** chip (blinking coral dot, pushed to the inline-end) → product name lockup → tagline → description → three check bullets → chips → inverted CTA + URL.
+- Full-width card (radius up to 40 px) with accent variables per product. Alternating layout: copy on one side, visual on the other (copy on the right, visual on the left for Maydan); DOM order always copy → visual, so mobile stacks copy first.
+- Copy stack: index pill + uppercase category → product name lockup → tagline → description → three check bullets → chips → inverted CTA + URL.
 - Visual stage: always dark with themed radial glows + subtle dot pattern, min-height 560 px desktop (auto on mobile), radius 30 px, padding clamp(16–28 px). Mockups use container query units; outer floats use `floaty` 6–7 s loops.
 - Scroll parallax: visual translates 34 px → −34 px across its pass through the viewport (disabled under reduced motion).
-- **Premiere stack (≥1180×820, no reduced motion):** `.product-slot` wrappers are sticky at `header + 18px`; the list gap collapses into slot margins; cards switch to solid dark/light backgrounds. As the second card scrolls up, the first scales `1 → 0.9` and fades `1 → 0.58` (Motion scroll progress 0.34–0.62) so the next premiere visibly slides over it. Smaller viewports use normal cards with no sticky clipping.
-- Product names and URLs exist nowhere else on the page, metadata or social card.
+- Product names, product URLs and product-specific content exist only inside this section — not in the hero, footer, support card, JSON-LD or OG image.
 
 ### 7.7 Stats band
 
@@ -272,35 +268,19 @@ All buttons: `min-height` target, 999 px radius, 700 weight in English / 600 in 
 ### 7.9 Contact cards
 
 - **Project card:** deep royal-blue gradient (always dark, both themes) with cyan/violet aurora, subtle grid, glass icon tile, white heading, bright cyan email link + glass copy button, pinned cyan gradient CTA, and topic pills at the bottom.
-- **Support card:** theme-aware glass card; icon tile, generic heading “Need a hand with one of our products?”, description, email + copy button, outline CTA, and a “We can help with” list of check chips (Account & access, Technical questions, Feature guidance). It deliberately never names individual products.
+- **Support card:** theme-aware glass card; icon tile, generic heading “Need a hand with one of our products?”, description, email + copy button, outline CTA, and a “We can help with” list of check chips (Account & access, Technical questions, Feature guidance). It never names individual products.
 - Cards are 34 px radius (24 px mobile), padding clamp(24–42 px); grid 1.12fr / 0.88fr collapsing to a single 650 px column ≤ 980 px.
 - Copy button: 34 px min-height pill; success state swaps icon to check and text to “Copied!” with mint border/background for 2.2 s.
 - Email links: Space Grotesk 600, clamp 1.1–1.52 rem, subtle underline that animates; hover shifts to cyan.
-- **Closing credits:** centered hairline–spark–“A Ghawadi Studio production”–hairline line, followed by the bilingual signature “Ghawadi · غوادي” between two hairlines (the end-credits beat of the page).
+- Final signature: spark + “Ghawadi · غوادي” between two hairlines.
 
 ### 7.10 Footer
 
-- Background `--footer-bg` with top hairline and soft glow; **4-column grid** (brand 1.9fr + Explore, Services, Connect) — no Products column, so product names stay confined to the Products section. Collapses to brand row + 3 columns ≤ 1080 px, 2 columns (Connect spans both) ≤ 720 px, single column ≤ 380 px.
+- Background `--footer-bg` with top hairline and soft glow; **4-column grid** (brand 1.9fr + Explore, Services, Connect) — no products column, so product names stay confined to the Products section. Collapses to brand row + 3 columns ≤ 1080 px, 2 columns (Connect spans both) ≤ 720 px, single column ≤ 380 px.
 - Column headings: 0.7 rem uppercase tracking 0.15em muted (Arabic 0.82 rem, 600, no tracking).
 - Links: 0.87 rem soft text; hover shifts 2 px toward the inline-end and turns text strong; external arrows turn cyan on hover.
 - Brand column: Brand lockup, 0.89 rem blurb, “Lights. Camera. Code.” pill with spark.
 - Bottom bar: copyright (year computed at runtime), “Crafted with intention. Engineered with care.”, and “Back to top” pill with cyan arrow.
-
-### 7.11 The Ghawadi Film player
-
-- **Shell:** `.film-modal` is a fixed full-viewport cinema black overlay (z-index 600, `color-scheme: dark`, outline suppressed), gradient halo pseudo-element, `.film-frame` (max-width 1620 px, 14–32 px padding, 12 px gaps) containing topbar, screen and controls. Enter fades opacity over 0.35 s; focus is held by the dialog container itself so no focus ring flashes on open.
-- **Topbar:** brand lockup with the corrected mark, centred tracked eyebrow “The Ghawadi Film” (hidden ≤ 640 px), circular close button.
-- **Screen:** `flex: 1`, radius 14–24 px, 1 px blue-white border, deep inner shadow, `container-type: size`; 6cqh opaque letterbox bars top/bottom; HUD row (REC + blinking dot left, localized `Scene NN / 05` right); scanline overlay; vignette; keyed flash overlay on cuts.
-- **Scene layout:** 2-column grid with 5.6cqw side padding, 14cqh top / 11.5cqh bottom padding inside the letterbox; scenes 02 Design and 04 Launch flip (copy left / visual right in LTR) while 01 Spark and 03 Build place the visual first; scene 05 Finale is a centred single column (22cqh mark, kicker, big title, line, actions). At ≤760 px container width everything becomes single-column, non-finale visuals hide, finale keeps a small orbited mark; typography uses `clamp()` with `cqw` and touch-sized buttons.
-- **Scene palettes:** Spark `#02040a` + blue bloom; Design violet/cyan; Build blue/teal code room; Launch horizon glow + perspective grid; Finale royal-blue aura. Accents reuse the brand cyan/blue gradient; scene visuals rely on the shared `.fv-*` animation system.
-- **Finale actions:** pinned dark-theme `.btn-primary` “Start your project” + `.film-inline-replay` “Replay film”; both use pill buttons and directional arrows in RTL.
-- **Controls:** 42 px cyan-gradient primary (play/pause/replay), 38 px glass replay button, flexible timeline (4 px progress track with gradient fill + five scene marks: past cyan-muted, active cyan glow) and `mm:ss / mm:ss` timecode. Under 640 px controls shrink; ≤ 380 px the secondary replay button hides.
-
-### 7.12 Film strip, pinned manifesto & Cinema HUD
-
-- **Film strip marquee:** always-dark 35mm band (padding 34–46 px), perforated sprocket rows (`marquee-perf` top/bottom using a repeating SVG dash tile), inner framed cells split by 1 px hairlines, blue/cyan spark separators with glow, edge fades into `#04070f`. Track 46 s linear, pauses on hover; under reduced motion the strip loses perforations/fades, wraps and centres its first group.
-- **Pinned Manifesto (Scene 01):** `.manifesto` min-height 190vh; `.manifesto-sticky` sticky at top with 100svh, header-aware top padding and 46 px bottom; background layers: dual sweeping projector beams (blur 34 px, 11–14 s alternate), slow 70 s 560 px film reel with dashed/solid rings and three spokes, bottom horizon glow, drifting dust field, four 22 px corner brackets. Content layer: label + scene slate + spinning spark, 2-column statement/aside grid. Words illuminate via per-word opacity 0.12 → 1 and y 10 → 0 (function transforms) across 0.05–0.82 scroll progress. ≤ 980 px / reduced motion: section unpins, reel/beam soften, brackets hide.
-- **Cinema HUD:** fixed bottom strip (inset 18–34 px, z-index 55, desktop > 1120 px), pointer-events none. Left glass pill: coral REC dot + localized “Now showing” + divider + current chapter label (01 belief, 02 services, 03 products, 04 process). Right glass pill: 112 px progress track + `mm:ss / mm:ss` runtime. Visible only after the hero and hidden before the contact finale; fades/slides 0.55 s; dark glass in both themes.
 
 ---
 
@@ -314,16 +294,12 @@ All buttons: `min-height` target, 999 px radius, 700 weight in English / 600 in 
 | Micro hover | 0.22–0.35 s | Snappy feedback |
 | Cards / reveals | 0.5–0.9 s, 28–46 px rise | Composed, weighty |
 | Stagger | 0.045–0.07 s per word/item | Typographic rhythm |
-| Title card / shutter | 1.85 s progress + 0.92 s top/bottom clip to centre | Opening credits |
-| Film player | 5 scenes × 4.6 s = 23 s; cuts 0.36 s; flash 0.7 s; per-scene keyframes 0.5–4.6 s | Watching a short film |
-| Pinned scenes | Manifesto scroll span 190vh; per-word window 0.12 progress; premiere stack scale 1 → 0.9 / opacity 1 → 0.58 | Scrubbing a timeline |
-| Ambient loops | 3.6–28 s (beams 11–14 s, reel 70 s, film strip 46 s, canvas stars) | Living background, never frantic |
+| Ambient loops | 3.6–28 s | Living background, never frantic |
 | Pointer tilt | Springs stiffness 110, damping 18, mass 0.6; ±5° Y, ±3.5° X | Tactile, restrained |
 
-- **One idea per viewport:** hero = “alive” (motion/space + film invitation), film strip = 35mm transition, manifesto = projector-lit illumination, services = miniature products, products = premiere screens, process = film monitor, contact = horizon/constellation + end credits.
+- **One idea per viewport:** hero = “alive” (motion/space), manifesto = illumination, services = miniature products, products = screens, process = film monitor, contact = horizon/constellation.
 - **Hover is an enhancement, not the only affordance.** All key info is visible without hover.
-- **Layering rule:** filmic motion should feel like camera grammar — cuts, flashes, shuttered openings, dolly-like parallax and scrubbed time — not a pile of unrelated bounces. Each scene keeps one dominant move.
-- **Reduced motion:** preloader is skipped, manifesto unpins and shows all words, premiere stack disables, film player opens statically on the finale, canvas draws one frame, loops stop and transitions collapse via CSS + `useReducedMotion`.
+- **Reduced motion:** every loop and transform is removed or shortened via CSS + `useReducedMotion`; preloader is skipped; static canvas frame only.
 
 ---
 
@@ -337,11 +313,6 @@ All buttons: `min-height` target, 999 px radius, 700 weight in English / 600 in 
 | Stage halo & orbits | Conic-gradient halo blurred 72 px spinning 28 s; two dashed/soft elliptical orbits (46 s / 64 s) | Hero stage |
 | Film grain | SVG turbulence tile at 5.5% opacity (dark) / 3% (light), 9 s stepped jitter, fixed overlay | Whole page |
 | Pointer spotlight | 620 px radial glow trailing pointer via springs; desktop fine pointers only | Whole page |
-| Hero vignette | Radial edge darkening (55% dark / 10% light) above particles, below copy | Hero |
-| Film strip | Always-dark 35mm band: SVG sprocket-hole rows, framed cells, edge fades, glowing sparks | Between hero and manifesto |
-| Projector beams, reel & dust | Rotated blurred light bands, 560 px slow reel with rings/spokes, drifting dust mask, horizon glow, corner brackets | Pinned manifesto (Scene 01) |
-| Film player frame | Opaque 6cqh letterbox bars, REC HUD, scanlines, vignette, keyed flash cut, grain from global overlay | The Ghawadi Film modal |
-| Cinema HUD | Dark glass “Now showing” pill + runtime/progress pill, coral REC dot, fixed bottom | After hero until contact |
 | Horizon | Wide elliptical top-arc glow at the contact section’s bottom edge | Contact finale |
 
 Layers never intercept pointer events and are hidden from assistive tech.
@@ -351,14 +322,13 @@ Layers never intercept pointer events and are hidden from assistive tech.
 ## 10. Bilingual & RTL implementation rules
 
 1. **No physical floats for content.** Use logical properties: `margin-inline`, `padding-inline`, `inset-inline`, `border-inline-start/end`, `text-align: start`.
-2. **Fixed-direction islands:** code, URLs, emails, counters, brand lockup, Latin product names, film timecodes and the film-strip track use explicit `dir="ltr"`. Arabic inside a fixed-LTR strip item is marked `dir="rtl"`; HUD counters wrap `NN / 05` in a LTR span next to the Arabic word.
+2. **Fixed-direction islands:** code, URLs, emails, counters, brand lockup, Latin product names and the marquee track use explicit `dir="ltr"`. Arabic inside a fixed-LTR marquee item is marked `dir="rtl"`.
 3. **Icons:** directional arrows are selected in JS (`ArrowUpLeft`, `ArrowLeft`) or nudged with `[dir='rtl']` selectors. Meaning-neutral icons stay unchanged.
-4. **Gradients & progress:** underlines/fades start from the inline-start side; RTL overrides flip gradient direction. Progress bars (header, film, HUD) use `scaleX` with `transform-origin: right center` in RTL.
-5. **Arabic type overrides:** `html[lang='ar']` rules remove tracking/uppercase, adjust line-height/size, and switch to Alexandria / IBM Plex Sans Arabic. Hero headline, film scene titles and manifesto use pre-split/masked text with generous spacing so diacritics are never clipped (film titles relax to line-height 1.34–1.38).
-6. **Mixed-language product previews:** Tahbeer is Arabic-first RTL always; Maydan mirrors fully with `dir` and translated labels. Floating proof chips use logical positions so they do not cover brand marks in RTL.
-7. **Film scenes:** layout mirrors automatically through CSS grid direction; scenes 02 and 04 alternate copy/visual sides in LTR and mirror in RTL. Letterbox bars, REC HUD and controls use logical flex order, while timecodes/track origin are pinned for numeric readability.
-8. **Logo:** never mirrored, never flipped — even in RTL the lockup remains mark · Ghawadi · غوادي with the original mark orientation.
-9. **Forms of address:** English copy is direct (“you”); Arabic uses modern standard Arabic with a warm plural/collective tone («نصنع…», «نرافقك…») and concise CTAs.
+4. **Gradients:** underlines that fade should fade from the inline-start side; RTL overrides flip gradient direction where the visual asymmetry matters.
+5. **Arabic type overrides:** `html[lang='ar']` rules remove tracking/uppercase, adjust line-height/size, and switch to Alexandria / IBM Plex Sans Arabic. The hero headline uses pre-split lines with generous mask padding so diacritics are never clipped.
+6. **Mixed-language product previews (Products only):** Tahbeer is Arabic-first RTL always; Maydan mirrors fully with `dir` and translated labels. Floating proof chips use logical positions so they do not cover brand marks in RTL.
+7. **Logo direction:** the brand lockup and logo mark are never mirrored; the original orientation (translating the source SVG’s inverted-Y transform correctly) is preserved in both languages.
+8. **Forms of address:** English copy is direct (“you”); Arabic uses modern standard Arabic with a warm plural/collective tone («نصنع…», «نرافقك…») and concise CTAs.
 
 ---
 
@@ -376,12 +346,11 @@ Layers never intercept pointer events and are hidden from assistive tech.
 - **Contrast targets:** body/heading text ≥ 4.5:1 against its surface; large display text ≥ 3:1; button labels use the highest-contrast pair in each theme.
 - **Focus:** 2 px `--focus` outline, 3 px offset, 6 px radius; never removed.
 - **Touch targets:** ≥ 40 px for primary controls; ≥ 36 px for compact header controls; ≥ 46 px for CTAs.
-- **Motion:** honour `prefers-reduced-motion`; no autoplay video, audio or film; marquee pauses on hover and becomes static under reduced motion; film opens statically on its finale; pinned/sticky cinematic effects require `no-preference`.
-- **Focus in overlays:** mobile menu makes page regions inert; film dialog holds focus, traps Tab, closes on Escape and restores the trigger. Programmatic dialog focus does not draw a surprise ring (`outline: none` on the container) while all real controls keep visible `:focus-visible` rings.
-- **Bilingual a11y:** every `aria-label`, menu label, film scene, control label, copy confirmation and email subject has an Arabic counterpart; `lang` attributes mark language islands (`lang="ar"` / `lang="en"`).
-- **Images:** all `<img>` elements have `alt` (decorative marks use `alt=""` + `aria-hidden`); product previews and the Spark film visual expose a single `role="img"` description; other film visuals are `aria-hidden`.
-- **No dead controls:** every button/link performs a real action (navigation, mailto, copy, scroll, open film, replay, pause, external visit).
-- **Content isolation:** product names appear only in the Products section — not in the hero, film, support card, footer, metadata or OG image.
+- **Motion:** honour `prefers-reduced-motion`; no autoplay video or audio; marquee pauses on hover and becomes static under reduced motion.
+- **Bilingual a11y:** every `aria-label`, menu label, copy confirmation and email subject has an Arabic counterpart; `lang` attributes mark language islands (`lang="ar"` / `lang="en"`).
+- **Images:** all `<img>` elements have `alt` (decorative marks use `alt=""` + `aria-hidden`); product previews expose a single `role="img"` description.
+- **No dead controls:** every button/link performs a real action (navigation, mailto, copy, scroll, external visit).
+- **Content isolation:** product names appear only in the Products section — not in the hero, support card, footer, metadata, JSON-LD or OG image. The logo is never mirrored/flipped.
 
 ---
 
@@ -396,11 +365,10 @@ Layers never intercept pointer events and are hidden from assistive tech.
 | Animate `transform` and `opacity`; pause off-screen loops | Animate layout properties or leave rAF/IntersectionObservers running after unmount |
 | Keep labels and body copy in high-contrast soft/strong text tokens | Use `--text-muted` for long paragraphs |
 | Add new UI copy to both `en` and `ar` dictionaries with matching shape | Hardcode user-facing strings in components (product-native mockup copy excepted by design) |
-| Document token or component changes in this file | Introduce one-off hex values without a token and rationale |
-| Keep cinematic moves motivated (camera cut, shutter, dolly, scrub) | Stack random bounces/flips that fight the film illusion |
-| Keep product names inside the Products section | Repeat product names in hero, footer, film, support card, JSON-LD or OG card |
+| Keep product names only inside the Products section | Repeat product names in hero, footer, support card, JSON-LD or OG card |
 | Keep the logo in its original orientation and source it from `brand/` | Flip/mirror the mark or hand-edit generated files in `public/` |
+| Document token or component changes in this file | Introduce one-off hex values without a token and rationale |
 
 ---
 
-*Last updated: 2026-12-28 · Reflects the film player, pinned scenes, brand asset pipeline, tokens in [`src/styles/tokens.css`](src/styles/tokens.css) and copy in [`src/i18n.ts`](src/i18n.ts).*
+*Last updated: 2026-12-28 · Reflects the [brand/](brand/) asset pipeline, product-name placement rule, tokens in [`src/styles/tokens.css`](src/styles/tokens.css) and copy in [`src/i18n.ts`](src/i18n.ts).*

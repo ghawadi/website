@@ -39,11 +39,9 @@ ${faces.join('\n')}
 .chip small{font-family:'Alexandria Variable',sans-serif;font-size:16px;font-weight:600;line-height:1.6}
 .chip .dot{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-family:'Alexandria Variable',sans-serif;font-size:14px;font-weight:700}
 .chip.one{left:-8px;top:54px;border-color:rgba(42,199,177,.42)}
-.chip .play{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3ec9ff,#8db7ff);color:#031021;box-shadow:0 6px 18px -6px rgba(46,196,255,.7)}
+.chip.one .dot{background:rgba(42,199,177,.2);color:#6be8d6}
 .chip.two{right:-8px;bottom:14px;border-color:rgba(155,133,255,.45)}
 .chip.two .dot{background:rgba(124,92,255,.24);color:#c9bbff}
-.film-mark{position:absolute;right:36px;top:10px;display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(185,213,255,.62)}
-.film-mark i{width:6px;height:6px;border-radius:50%;background:#ff5d73;box-shadow:0 0 9px rgba(255,93,115,.8)}
 </style></head><body><div class="stage">
 <div class="grid"></div>
 <div class="brand">${logo}<span class="en">Ghawadi</span><span class="div"></span><span class="ar" lang="ar">غوادي</span></div>
@@ -53,10 +51,9 @@ ${faces.join('\n')}
 <div class="bottom"><span class="url">ghawadi.com <span style="font-size:22px">↗</span></span><span class="email">contact@ghawadi.com</span></div>
 <div class="visual">
   <div class="halo"></div><div class="ring r1"></div><div class="ring r2"></div>
-  <div class="film-mark"><i></i>The Ghawadi Film · 00:23</div>
   <div class="orb"></div><div class="small-orb"></div>
-  <div class="chip one"><span class="play">▶</span><span>Watch the film</span></div>
-  <div class="chip two"><span class="dot">✦</span><span>Lights. Camera. Code.</span></div>
+  <div class="chip one"><span class="dot">01</span><span>Web · iOS · Android</span></div>
+  <div class="chip two"><span class="dot">02</span><span>ERP · CRM · Custom software</span></div>
 </div>
 </div></body></html>`;
 

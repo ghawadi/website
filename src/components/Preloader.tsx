@@ -9,10 +9,6 @@ type PreloaderProps = {
   onDone: () => void;
 };
 
-/**
- * Opening title card. The panel closes like a camera shutter / letterbox
- * (top and bottom halves fold toward the centre) to reveal the hero behind it.
- */
 export function Preloader({ leaving, onLeave, onDone }: PreloaderProps) {
   const { t, lang } = useApp();
   const [progress, setProgress] = useState(0);
@@ -25,7 +21,7 @@ export function Preloader({ leaving, onLeave, onDone }: PreloaderProps) {
     }
 
     const controls = animate(0, 100, {
-      duration: 1.85,
+      duration: 1.55,
       ease: [0.65, 0, 0.35, 1],
       onUpdate: (value) => setProgress(Math.round(value)),
       onComplete: () => onLeave(),
@@ -41,62 +37,36 @@ export function Preloader({ leaving, onLeave, onDone }: PreloaderProps) {
       <motion.div
         className="preloader-panel"
         initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-        animate={{ clipPath: leaving ? 'inset(50% 0% 50% 0%)' : 'inset(0% 0% 0% 0%)' }}
-        transition={{ duration: 0.92, ease: [0.76, 0, 0.24, 1] }}
+        animate={{ clipPath: leaving ? 'inset(0% 0% 100% 0%)' : 'inset(0% 0% 0% 0%)' }}
+        transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         onAnimationComplete={() => {
           if (leaving) onDone();
         }}
       >
         <div className="preloader-aurora" aria-hidden="true" />
         <div className="preloader-grid" aria-hidden="true" />
-        <div className="preloader-beam" aria-hidden="true" />
-        <span className="preloader-corner preloader-corner--tl" aria-hidden="true" />
-        <span className="preloader-corner preloader-corner--tr" aria-hidden="true" />
-        <span className="preloader-corner preloader-corner--bl" aria-hidden="true" />
-        <span className="preloader-corner preloader-corner--br" aria-hidden="true" />
-
-        <div className="preloader-hud" aria-hidden="true">
-          <span className="preloader-rec">
-            <i />
-            REC
-          </span>
-          <span className="preloader-reel" dir="ltr">
-            REEL 01 · GHAWADI STUDIO
-          </span>
-        </div>
 
         <motion.div
           className="preloader-center"
-          animate={leaving ? { y: -28, opacity: 0, filter: 'blur(8px)' } : { y: 0, opacity: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 0.5, ease: [0.32, 0, 0.67, 0] }}
+          animate={leaving ? { y: -34, opacity: 0, filter: 'blur(8px)' } : { y: 0, opacity: 1, filter: 'blur(0px)' }}
+          transition={{ duration: 0.55, ease: [0.32, 0, 0.67, 0] }}
         >
-          <motion.p
-            className="preloader-presents"
-            initial={{ opacity: 0, y: 10, letterSpacing: '0.44em' }}
-            animate={{ opacity: 1, y: 0, letterSpacing: '0.28em' }}
-            transition={{ delay: 0.08, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {t.preloader.presents}
-          </motion.p>
-
           <motion.div
             className="preloader-mark"
-            initial={{ opacity: 0, scale: 0.6, filter: 'blur(14px)' }}
+            initial={{ opacity: 0, scale: 0.65, filter: 'blur(12px)' }}
             animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            transition={{ delay: 0.12, duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="preloader-mark-glow" aria-hidden="true" />
-            <span className="preloader-ring" aria-hidden="true" />
-            <span className="preloader-ring preloader-ring--outer" aria-hidden="true" />
             <img src={logoMark} alt="" draggable={false} />
           </motion.div>
 
           <motion.div
             className="preloader-title"
             dir={lang === 'ar' ? 'rtl' : 'ltr'}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.28, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ delay: 0.18, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="preloader-primary">{lang === 'ar' ? 'غوادي' : 'Ghawadi'}</span>
             <span className="preloader-secondary" lang={lang === 'ar' ? 'en' : 'ar'}>
@@ -108,7 +78,7 @@ export function Preloader({ leaving, onLeave, onDone }: PreloaderProps) {
             className="preloader-tagline"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.46, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ delay: 0.36, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             {t.preloader.tagline}
           </motion.p>
@@ -121,9 +91,7 @@ export function Preloader({ leaving, onLeave, onDone }: PreloaderProps) {
           <div className="preloader-track" aria-hidden="true">
             <span style={{ transform: `scaleX(${progress / 100})` }} />
           </div>
-          <span className="preloader-foot-label" dir="ltr">
-            Lights · Camera · Code
-          </span>
+          <span className="preloader-foot-label">Ghawadi Studio</span>
         </div>
       </motion.div>
     </div>

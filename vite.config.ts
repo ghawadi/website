@@ -15,7 +15,5 @@ export default defineConfig({
     target: 'es2022',
     cssCodeSplit: true,
     sourcemap: false,
-    // Motion + React + icons ship in one small static bundle (~156 kB gzip).
-    chunkSizeWarningLimit: 620,
   },
 });

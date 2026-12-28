@@ -536,50 +536,12 @@ html[data-theme='dark'] .contact-support-topic-icon {
   color: var(--cyan);
 }
 
-.contact-creditline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: clamp(32px, 4vw, 48px);
-  color: var(--text-muted);
-  font-family: var(--font-display);
-  font-size: 0.64rem;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-html[lang='ar'] .contact-creditline {
-  font-family: var(--font-arabic);
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: none;
-}
-
-.contact-creditline-rule {
-  width: min(64px, 9vw);
-  height: 1px;
-  flex: none;
-  background: var(--border-strong);
-}
-
-.contact-creditline-mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  color: var(--cyan);
-}
-
 .contact-signature {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-top: clamp(10px, 1.4vw, 16px);
+  margin-top: clamp(34px, 4.5vw, 54px);
   color: var(--text-muted);
   font-family: var(--font-display);
   font-size: 0.74rem;
@@ -760,13 +722,7 @@ html[lang='ar'] .contact-signature {
 
 @media (max-width: 600px) {
   .manifesto-top {
-    flex-wrap: wrap;
-    gap: 12px;
     margin-bottom: 26px;
-  }
-
-  .manifesto-top-right {
-    gap: 10px;
   }
 
   .manifesto-statement {
@@ -972,24 +928,8 @@ html[lang='ar'] .contact-signature {
     padding-top: 25px;
   }
 
-  .contact-creditline {
-    gap: 8px;
-    margin-top: 28px;
-    font-size: 0.58rem;
-    letter-spacing: 0.14em;
-  }
-
-  html[lang='ar'] .contact-creditline {
-    font-size: 0.7rem;
-  }
-
-  .contact-creditline-rule {
-    width: min(28px, 7vw);
-  }
-
   .contact-signature {
     gap: 10px;
-    margin-top: 8px;
     font-size: 0.68rem;
   }
 

@@ -67,8 +67,8 @@ html[data-theme='dark'] {
   --hero-aurora-c: rgba(124, 92, 255, 0.24);
   --grid-line: rgba(132, 168, 255, 0.075);
 
-  --header-bg: rgba(4, 7, 15, 0.78);
-  --header-bg-scrolled: rgba(5, 9, 19, 0.96);
+  --header-bg: rgba(4, 7, 15, 0.72);
+  --header-bg-scrolled: rgba(5, 9, 19, 0.94);
 
   --card-bg: linear-gradient(165deg, rgba(14, 24, 48, 0.9), rgba(7, 12, 26, 0.92));
   --card-bg-hover: linear-gradient(165deg, rgba(18, 31, 62, 0.96), rgba(8, 14, 30, 0.96));
@@ -131,8 +131,8 @@ html[data-theme='light'] {
   --hero-aurora-c: rgba(124, 92, 255, 0.15);
   --grid-line: rgba(24, 58, 126, 0.075);
 
-  --header-bg: rgba(247, 250, 255, 0.82);
-  --header-bg-scrolled: rgba(249, 251, 255, 0.96);
+  --header-bg: rgba(247, 250, 255, 0.78);
+  --header-bg-scrolled: rgba(249, 251, 255, 0.94);
 
   --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(244, 248, 255, 0.93));
   --card-bg-hover: linear-gradient(165deg, #ffffff, #f1f6ff);

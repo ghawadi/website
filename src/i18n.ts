@@ -19,7 +19,6 @@ const en = {
     tagline: 'Software that feels alive.',
   },
   preloader: {
-    presents: 'Ghawadi Studio presents',
     tagline: 'Lights. Camera. Code.',
     loading: 'Loading experience',
   },
@@ -46,6 +45,7 @@ const en = {
     subtitle:
       'From interactive web platforms and mobile apps to tailor-made ERP and CRM systems, we turn ambitious ideas into digital products people love to use.',
     primaryCta: 'Start your project',
+    secondaryCta: 'Explore our products',
     scrollCue: 'Scroll to play',
     stage: {
       eyebrow: 'Ghawadi Studio',
@@ -58,55 +58,8 @@ const en = {
       deployed: 'Deployed to production',
       designChip: 'UI/UX · Research → Prototype',
       platforms: 'iOS · Android · Web',
-      previewLabel: 'An illustrated preview of a Ghawadi product workspace',
+      previewLabel: 'An illustrated preview of a Ghawadi Studio workspace',
     },
-  },
-  film: {
-    watch: 'Watch the film',
-    eyebrow: 'The Ghawadi Film',
-    nowShowing: 'Now showing',
-    scene: 'Scene',
-    take: 'Take 01',
-    premiere: 'Premiere',
-    production: 'A Ghawadi Studio production',
-    play: 'Play film',
-    pause: 'Pause film',
-    replay: 'Replay film',
-    close: 'Close film',
-    progressLabel: 'Film progress',
-    startProject: 'Start your project',
-    scenes: [
-      {
-        id: 'spark',
-        kicker: 'Scene 01 — Spark',
-        title: 'Every idea starts *in the dark.*',
-        line: 'A blank page. A quiet room. Then a single thought appears.',
-      },
-      {
-        id: 'design',
-        kicker: 'Scene 02 — Design',
-        title: 'We shape *how it feels.*',
-        line: 'Research becomes wireframes. Wireframes become interfaces that simply click.',
-      },
-      {
-        id: 'build',
-        kicker: 'Scene 03 — Build',
-        title: 'We engineer *how it works.*',
-        line: 'Clean architecture, thoughtful code and tests that let you move with confidence.',
-      },
-      {
-        id: 'launch',
-        kicker: 'Scene 04 — Launch',
-        title: 'Then we *send it into the world.*',
-        line: 'Shipped, measured and refined — built to keep moving long after launch.',
-      },
-      {
-        id: 'finale',
-        kicker: 'Scene 05 — Ghawadi',
-        title: 'Software that *feels alive.*',
-        line: 'Web platforms, mobile apps, custom systems and interfaces — crafted by one team.',
-      },
-    ],
   },
   marquee: [
     'Web Platforms',
@@ -344,6 +297,7 @@ const en = {
   },
   a11y: {
     opensInNewTab: 'opens in a new tab',
+    decorative: '',
     languageSwitch: 'Switch language',
   },
 };
@@ -362,7 +316,6 @@ const ar: Copy = {
     tagline: 'برمجيات تنبض بالحياة.',
   },
   preloader: {
-    presents: 'استوديو غوادي يقدّم',
     tagline: 'أضواء. كاميرا. كود.',
     loading: 'جارٍ تحميل التجربة',
   },
@@ -389,6 +342,7 @@ const ar: Copy = {
     subtitle:
       'من منصات الويب التفاعلية وتطبيقات الجوال إلى أنظمة ERP وCRM المصمّمة خصيصًا لاحتياجاتك؛ نحوّل الأفكار الطموحة إلى منتجات رقمية يحبّ الناس استخدامها.',
     primaryCta: 'ابدأ مشروعك',
+    secondaryCta: 'استكشف منتجاتنا',
     scrollCue: 'مرّر لتشاهد',
     stage: {
       eyebrow: 'استوديو غوادي',
@@ -401,55 +355,8 @@ const ar: Copy = {
       deployed: 'تم النشر بنجاح',
       designChip: 'UI/UX · بحث ← نموذج',
       platforms: 'iOS · Android · الويب',
-      previewLabel: 'معاينة توضيحية لمساحة عمل غوادي',
+      previewLabel: 'معاينة توضيحية لمساحة عمل استوديو غوادي',
     },
-  },
-  film: {
-    watch: 'شاهد الفيلم',
-    eyebrow: 'فيلم غوادي',
-    nowShowing: 'يُعرض الآن',
-    scene: 'مشهد',
-    take: 'اللقطة 01',
-    premiere: 'العرض الأول',
-    production: 'إنتاج استوديو غوادي',
-    play: 'تشغيل الفيلم',
-    pause: 'إيقاف الفيلم مؤقتًا',
-    replay: 'إعادة عرض الفيلم',
-    close: 'إغلاق الفيلم',
-    progressLabel: 'تقدّم الفيلم',
-    startProject: 'ابدأ مشروعك',
-    scenes: [
-      {
-        id: 'spark',
-        kicker: 'المشهد 01 — الشرارة',
-        title: 'كل فكرة تبدأ *في الظلام.*',
-        line: 'صفحة بيضاء. غرفة هادئة. ثم تظهر فكرة واحدة.',
-      },
-      {
-        id: 'design',
-        kicker: 'المشهد 02 — التصميم',
-        title: 'نصوغ *كيف ستشعر بها.*',
-        line: 'تتحوّل الأبحاث إلى هياكل أولية، ثم إلى واجهات تجعل كل نقرة بديهية.',
-      },
-      {
-        id: 'build',
-        kicker: 'المشهد 03 — البناء',
-        title: 'ونهندس *كيف تعمل.*',
-        line: 'بنية نظيفة، وكود مدروس، واختبارات تمنحك الثقة للانطلاق.',
-      },
-      {
-        id: 'launch',
-        kicker: 'المشهد 04 — الإطلاق',
-        title: 'ثم *نُطلقها إلى العالم.*',
-        line: 'نُطلق ونقيس ونحسّن — منتج مبني ليواصل الحركة بعد الإطلاق.',
-      },
-      {
-        id: 'finale',
-        kicker: 'المشهد 05 — غوادي',
-        title: 'برمجيات *تنبض بالحياة.*',
-        line: 'منصات ويب، تطبيقات جوال، أنظمة مخصصة وواجهات — من فريق واحد.',
-      },
-    ],
   },
   marquee: [
     'منصات الويب',
@@ -687,6 +594,7 @@ const ar: Copy = {
   },
   a11y: {
     opensInNewTab: 'يفتح في تبويب جديد',
+    decorative: '',
     languageSwitch: 'تبديل اللغة',
   },
 };
