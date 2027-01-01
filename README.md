@@ -80,7 +80,8 @@ No environment variables are required — the site is fully static and has no ba
 │   ├── favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png
 │   ├── og-image.png            # 1200×630 bilingual social card (no product names)
 │   ├── 404.html                # Branded noindex not-found page
-│   └── site.webmanifest, robots.txt, sitemap.xml, llms.txt
+│   ├── site.webmanifest, robots.txt, sitemap.xml, llms.txt
+│   └── 5f1a98d921fe85f38646e0f17b15228e.txt   # IndexNow key (Bing/Yandex instant indexing)
 ├── scripts/
 │   ├── generate-icons.mjs      # sharp: brand/favicon.svg → public icons
 │   ├── generate-og.mjs         # Renders the bilingual OG card from brand mark + Fontsource faces
