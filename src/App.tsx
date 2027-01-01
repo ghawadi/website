@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useApp } from './context/AppContext';
 import { initSmoothScroll, setScrollLocked } from './lib/smoothScroll';
+import { useIsomorphicLayoutEffect } from './lib/useIsomorphicLayoutEffect';
 import { AmbientGlow } from './components/AmbientGlow';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -16,20 +17,29 @@ import { Stats } from './components/Stats';
 
 type IntroPhase = 'playing' | 'leaving' | 'done';
 
-function getInitialIntro(): IntroPhase {
-  if (typeof window === 'undefined') return 'done';
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done';
+function shouldPlayIntro(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   try {
-    if (window.sessionStorage.getItem('ghawadi:intro') === '1') return 'done';
+    if (window.sessionStorage.getItem('ghawadi:intro') === '1') return false;
   } catch {
     /* ignore */
   }
-  return 'playing';
+  return true;
 }
 
 export function App() {
   const { t } = useApp();
-  const [intro, setIntro] = useState<IntroPhase>(getInitialIntro);
+  // Always start at `done` so server markup and the hydration pass agree; the intro
+  // starts right after hydration in a layout effect (before first paint) if eligible.
+  const [intro, setIntro] = useState<IntroPhase>('done');
+
+  useIsomorphicLayoutEffect(() => {
+    if (shouldPlayIntro()) {
+      setScrollLocked(true);
+      setIntro('playing');
+    }
+  }, []);
 
   useEffect(() => {
     const cleanup = initSmoothScroll();

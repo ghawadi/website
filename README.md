@@ -13,7 +13,7 @@ The official bilingual (Arabic / English), cinematic marketing website for **Gha
 
 ## Highlights
 
-- **Fully bilingual, properly RTL** — every headline, paragraph, aria-label and email subject is translated in [`src/i18n.ts`](src/i18n.ts). Switching to Arabic updates `<html lang>` / `<html dir>`, swaps self-hosted Arabic typefaces, mirrors logical layouts and localises metadata. Western digits (`0-9`) are used consistently in both languages.
+- **Fully bilingual, properly RTL, separately indexable** — every headline, paragraph, aria-label and email subject is translated in [`src/i18n.ts`](src/i18n.ts). English lives at `/` and Arabic at `/ar/` (built from `ar/index.html`), each with its own `<html lang>` / `<html dir>`, title, description, canonical, Open Graph locale, JSON-LD `WebPage` and `hreflang` alternates. Switching language updates the URL in place, swaps self-hosted Arabic typefaces and mirrors logical layouts. Western digits (`0-9`) are used consistently in both languages.
 - **Light & dark themes** — token-driven palettes with an inline, pre-paint theme bootstrap (no flash), system-preference default, persisted choice and animated toggles. Product previews remain dark “screens” in both themes for cinematic contrast.
 - **Cinematic motion** — a 1.5 s title-card preloader, masked word-by-word headline reveals, interactive constellation canvas, pointer-tilted 3D workspace, scroll-scrubbed manifesto, animated service dioramas, count-up stats, a sticky four-act process “monitor” (with inline scenes on mobile), parallax product showcases and a particle finale. All motion respects `prefers-reduced-motion`.
 - **Product showcases — only in “Our products”** — bespoke, code-drawn previews for Ghawadi’s two products:
@@ -22,8 +22,8 @@ The official bilingual (Arabic / English), cinematic marketing website for **Gha
   - Product names appear only inside the `#products` section — never in the hero, support card, footer, structured data or social card.
 - **Conversion-ready contact** — project and support email cards (`contact@ghawadi.com`, `support@ghawadi.com`), copy-to-clipboard with fallback, pre-filled `mailto:` links, topic shortcuts for web/mobile apps, custom software and UI/UX, plus generic support help topics (“Account & access”, “Technical questions”, “Feature guidance”) that avoid naming products.
 - **Correct logo & organised brand assets** — the original SVG’s inverted-Y transform is applied correctly, so the mark matches the reference artwork (spark top-right, cloud/code stroke bottom-left, cyan “C” on the right). All sources live in [`brand/`](brand/), generated web icons/OG live in `public/`, and React imports the mark directly from `brand/logo-mark.svg`.
-- **Fast static delivery** — Vite production build, self-hosted Fontsource faces, multi-stage Docker image serving via Nginx with gzip, immutable asset caching, strict cache policy for HTML, security headers, CSP and a `/healthz` probe.
-- **Accessible & discoverable** — skip link, keyboard-friendly focus states, semantic landmarks, focus isolation for the mobile menu, reduced-motion support, dynamic page title/description, Open Graph/Twitter cards, generated OG image, JSON-LD `Organization`, sitemap, robots and web app manifest.
+- **Fast static delivery** — Vite multi-page production build with **build-time SSR prerendering** of the full English and Arabic React markup into `dist/index.html` and `dist/ar/index.html` (hydrated by the same bundle), self-hosted Fontsource faces, multi-stage Docker image serving via Nginx with gzip, immutable asset caching, strict cache policy for HTML, security headers, CSP and a `/healthz` probe.
+- **Accessible & discoverable** — skip link, keyboard-friendly focus states, semantic landmarks, focus isolation for the mobile menu, reduced-motion support, dynamic page title/description, Open Graph/Twitter cards, generated OG image, JSON-LD `Organization` + `WebSite` + `WebPage` graph with a service catalog, bilingual `hreflang` alternates, XML sitemap, robots, `llms.txt`, noindex branded 404 page and web app manifest.
 
 ---
 
@@ -32,12 +32,12 @@ The official bilingual (Arabic / English), cinematic marketing website for **Gha
 | Layer | Choice | Notes |
 | --- | --- | --- |
 | UI | **React 19** + **TypeScript 5.9** | Strict typing, function components, context for language/theme |
-| Build | **Vite 8** + `@vitejs/plugin-react` | Static SPA build to `dist/` |
+| Build | **Vite 8** + `@vitejs/plugin-react` | Multi-page client build + SSR prerender (`src/entry-server.tsx`, `scripts/prerender.mjs`) → `dist/index.html` (EN) + `dist/ar/index.html` (AR) with full static body, hydrated on load |
 | Motion | **motion 12** (`motion/react`) | Variants, scroll-linked transforms, `AnimatePresence`, spring tilt |
 | Smooth scroll | **Lenis 1.3** | Inertia on wheel devices; native touch; anchors offset for the fixed header |
 | Icons | **lucide-react** | Tree-shaken; the GitHub mark and four-point brand spark are inline SVGs |
 | Type | **Fontsource** self-hosted | Space Grotesk (display, EN), Manrope (body, EN), Alexandria (display, AR), IBM Plex Sans Arabic (body, AR) |
-| Runtime | **Nginx 1.27 Alpine** | Static files, SPA fallback, gzip, cache & security headers |
+| Runtime | **Nginx 1.27 Alpine** | Static files, `/ar/` route, real 404s, www→apex redirect, gzip, cache & security headers |
 | Container | **Docker** multi-stage | `node:22-alpine` build → `nginx:1.27-alpine` runtime |
 | Hosting | **Coolify** | GitHub → Dockerfile build pack → Traefik TLS at `ghawadi.com` |
 | Tooling | `playwright-core`, `sharp` (dev only) | Visual QA with local Edge and asset/OG generation |
@@ -51,7 +51,7 @@ Requirements: **Node.js 22+** (Vite 8 requires 22.12+ or 20.19+) and npm.
 ```bash
 npm install
 npm run dev        # http://127.0.0.1:5173
-npm run build      # type-check + production build → dist/
+npm run build      # type-check + client build + SSR prerender → dist/
 npm run preview    # serve the production build at http://127.0.0.1:4173
 npm run typecheck  # tsc --noEmit
 npm run icons      # brand/favicon.svg → public/favicon.svg + PNG icons
@@ -68,7 +68,8 @@ No environment variables are required — the site is fully static and has no ba
 
 ```text
 .
-├── index.html                  # SEO/OG meta, JSON-LD, pre-paint theme + language bootstrap
+├── index.html                  # EN shell: SEO/OG meta, hreflang, JSON-LD, pre-paint bootstrap
+├── ar/index.html               # AR shell: Arabic meta/JSON-LD, RTL bootstrap, same app bundle
 ├── brand/                      # Brand identity sources (not shipped as-is)
 │   ├── logo.jpeg               # Original raster reference
 │   ├── logo.svg                # Original vector export (inverted-Y transform documented)
@@ -78,13 +79,16 @@ No environment variables are required — the site is fully static and has no ba
 ├── public/                     # Generated / crawlable web assets
 │   ├── favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png
 │   ├── og-image.png            # 1200×630 bilingual social card (no product names)
-│   └── site.webmanifest, robots.txt, sitemap.xml
+│   ├── 404.html                # Branded noindex not-found page
+│   └── site.webmanifest, robots.txt, sitemap.xml, llms.txt
 ├── scripts/
 │   ├── generate-icons.mjs      # sharp: brand/favicon.svg → public icons
-│   └── generate-og.mjs         # Renders the bilingual OG card from brand mark + Fontsource faces
+│   ├── generate-og.mjs         # Renders the bilingual OG card from brand mark + Fontsource faces
+│   └── prerender.mjs           # Injects SSR markup (`entry-server.tsx`) into both built HTML shells
 ├── src/
 │   ├── App.tsx                 # Intro phase, smooth scroll lifecycle, section composition
-│   ├── main.tsx                # Fontsource imports, Lenis CSS, global styles, providers
+│   ├── entry-server.tsx        # Build-time SSR entry: renderToString(<App />) per language
+│   ├── main.tsx                # Fontsource imports, Lenis CSS, global styles, hydration / providers
 │   ├── i18n.ts                 # All EN/AR copy + contacts + URLs (single source of truth)
 │   ├── context/AppContext.tsx  # Language, direction, theme, metadata sync, persistence
 │   ├── lib/
@@ -141,7 +145,7 @@ Colours, spacing, type and component rules are documented in [STYLE.md](STYLE.md
 The repository ships everything Coolify needs:
 
 1. **Dockerfile** — builds with Node 22, serves `dist/` with Nginx 1.27. Exposes port **80**. Health check: `GET /healthz` → `200 ok`.
-2. **Nginx** — gzip, SPA fallback to `/index.html`, `no-cache` for HTML, one-year immutable caching for `/assets/*`, seven-day caching for root static files, CSP and hardening headers.
+2. **Nginx** — gzip, `/` and `/ar/` static shells, branded 404s for unknown paths, `www.ghawadi.com` → `ghawadi.com` 301, `no-cache` for HTML, one-year immutable caching for `/assets/*`, seven-day caching for root static files, CSP, HSTS and hardening headers.
 3. **Coolify application** — project **Ghawadi Website**, environment **production**, Dockerfile build pack, domains `https://ghawadi.com` (primary) and `https://www.ghawadi.com`.
 
 ```bash
@@ -162,7 +166,9 @@ docker run --rm -p 8080:80 ghawadi-website
 - Interactions: theme toggle, language toggle, mobile menu (open, anchor navigation, inert background, Escape), process progress buttons, copy-to-clipboard, Lenis anchor offsets, external product links in Products.
 - Content rules: Tahbeer / Maydan / تحبير / ميدان absent from all page text outside `#products`, metadata, JSON-LD and OG image; support card shows generic help topics; logo matches `brand/logo.jpeg` orientation (not flipped/mirrored).
 - Reduced-motion mode skips the preloader and reveals all content immediately without transforms.
-- Post-deploy: `/healthz`, HTML headers (`Cache-Control: no-cache`, CSP with `font-src 'self' data:`), single immutable Cache-Control on `/assets/*`, manifest MIME, `/does-not-exist.js` → 404, `https://ghawadi.com` and `https://www.ghawadi.com`, TLS certificate, OG image, sitemap/robots.
+- SEO: `/ar/` renders Arabic with `lang="ar" dir="rtl"`, self-referencing canonical and Arabic title/description; language toggle updates URL, canonical and OG tags; `hreflang` alternates and sitemap include both `/` and `/ar/`; JSON-LD parses cleanly in both shells; `?` / unknown paths return 404 with `noindex`.
+- Prerender & hydration: `npm run build` contains full English/Arabic page markup in `dist/index.html` and `dist/ar/index.html` without JS; browser hydration logs no console errors/warnings in EN/AR, dark/light saved themes; first-visit intro still plays; Arabic-preferring visitors to `/` are redirected to `/ar/` before paint.
+- Post-deploy: `/healthz` → 200 with `X-Robots-Tag: noindex`, `/healthz` disallowed in robots, HTML headers (`Cache-Control: no-cache`, CSP with `font-src 'self' data:`, HSTS), single immutable Cache-Control on `/assets/*`, manifest MIME, `/does-not-exist.js` and `/does-not-exist` → 404, `https://www.ghawadi.com` → 301 `https://ghawadi.com/`, TLS certificate, OG image, `/llms.txt`, sitemap/robots.
 
 ---
 

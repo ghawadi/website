@@ -1,0 +1,23 @@
+# Ghawadi (غوادي)
+
+> Ghawadi is a bilingual Arabic and English technology company building web platforms, iOS and Android apps, custom ERP and CRM software, and UI/UX design for ambitious organizations.
+
+Official site: https://ghawadi.com/
+Arabic site: https://ghawadi.com/ar/
+Tagline: Software that feels alive.
+
+## Services
+
+- Web & Mobile App Development: interactive web platforms and native or cross-platform apps for iOS and Android.
+- Custom Software Development: purpose-built ERP, CRM and operational workflow platforms tailored to how teams work.
+- UI/UX Design: user research, prototyping, interface design and design systems.
+
+## Products
+
+Ghawadi designs and engineers its own products alongside client work. See the products section of the homepage for the current lineup: https://ghawadi.com/#products
+
+## Contact
+
+- Projects and partnerships: contact@ghawadi.com
+- Product support: support@ghawadi.com
+- GitHub: https://github.com/ghawadi

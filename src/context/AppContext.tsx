@@ -23,9 +23,16 @@ type AppContextValue = {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+const SITE_ORIGIN = 'https://ghawadi.com';
+const AR_PATH = '/ar/';
+
+function isArabicPath(pathname: string): boolean {
+  return pathname === '/ar' || pathname.startsWith('/ar/');
+}
+
 function readInitialLang(): Lang {
-  if (typeof document === 'undefined') return 'en';
-  return document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  if (typeof window === 'undefined') return 'en';
+  return isArabicPath(window.location.pathname) ? 'ar' : 'en';
 }
 
 function readInitialTheme(): Theme {
@@ -46,8 +53,20 @@ function setMeta(selector: string, value: string) {
   if (el) el.setAttribute('content', value);
 }
 
-export function AppProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(readInitialLang);
+function setCanonical(href: string) {
+  const el = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (el) el.setAttribute('href', href);
+}
+
+export function AppProvider({
+  children,
+  initialLang,
+}: {
+  children: ReactNode;
+  /** Language used for server prerendering; the browser derives it from the URL path. */
+  initialLang?: Lang;
+}) {
+  const [lang, setLangState] = useState<Lang>(() => initialLang ?? readInitialLang());
   const [theme, setThemeState] = useState<Theme>(readInitialTheme);
 
   const dir: 'ltr' | 'rtl' = lang === 'ar' ? 'rtl' : 'ltr';
@@ -55,16 +74,35 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
+    const isAr = lang === 'ar';
     root.lang = lang;
     root.dir = dir;
     document.title = t.meta.title;
     setMeta('meta[name="description"]', t.meta.description);
-    setMeta('meta[property="og:title"]', `${t.brand.name} — ${t.brand.tagline}`);
+    setCanonical(isAr ? `${SITE_ORIGIN}${AR_PATH}` : `${SITE_ORIGIN}/`);
+    setMeta('meta[property="og:url"]', isAr ? `${SITE_ORIGIN}${AR_PATH}` : `${SITE_ORIGIN}/`);
+    setMeta('meta[property="og:title"]', t.meta.title);
     setMeta('meta[property="og:description"]', t.meta.description);
-    setMeta('meta[property="og:locale"]', lang === 'ar' ? 'ar_AR' : 'en_US');
-    setMeta('meta[name="twitter:title"]', `${t.brand.name} — ${t.brand.tagline}`);
+    setMeta('meta[property="og:locale"]', isAr ? 'ar_AR' : 'en_US');
+    setMeta('meta[property="og:locale:alternate"]', isAr ? 'en_US' : 'ar_AR');
+    setMeta('meta[name="twitter:title"]', t.meta.title);
     setMeta('meta[name="twitter:description"]', t.meta.description);
   }, [lang, dir, t]);
+
+  // Keep the address bar in sync with the active language: `/` for English, `/ar/` for Arabic.
+  useEffect(() => {
+    const { pathname, search, hash } = window.location;
+    const wantsArabicPath = lang === 'ar';
+    const needsUpdate = wantsArabicPath
+      ? pathname !== AR_PATH
+      : isArabicPath(pathname) || pathname === '/index.html';
+    if (!needsUpdate) return;
+    window.history.replaceState(
+      window.history.state,
+      '',
+      `${wantsArabicPath ? AR_PATH : '/'}${search}${hash}`,
+    );
+  }, [lang]);
 
   useEffect(() => {
     const root = document.documentElement;

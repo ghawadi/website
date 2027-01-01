@@ -9,9 +9,9 @@ export const MAYDAN_URL = 'https://maydan.ghawadi.com';
 
 const en = {
   meta: {
-    title: 'Ghawadi — Software, Apps & Digital Experiences',
+    title: 'Ghawadi — Web, Mobile App & Custom Software Development',
     description:
-      'Ghawadi (غوادي) is a technology company building web platforms, iOS and Android apps, custom ERP and CRM software, and thoughtful UI/UX for ambitious organizations.',
+      'Ghawadi (غوادي) builds web platforms, iOS & Android apps, custom ERP & CRM software and UI/UX design for ambitious organizations.',
   },
   brand: {
     name: 'Ghawadi',
@@ -306,9 +306,9 @@ export type Copy = typeof en;
 
 const ar: Copy = {
   meta: {
-    title: 'غوادي — برمجيات وتطبيقات وتجارب رقمية',
+    title: 'غوادي — تطوير تطبيقات الويب والجوال والبرمجيات المخصصة',
     description:
-      'غوادي شركة تقنية تبني منصات الويب وتطبيقات iOS وأندرويد وأنظمة ERP وCRM المخصصة وتصميم تجربة وواجهة المستخدم للمؤسسات الطموحة.',
+      'غوادي شركة تقنية تبني منصات ويب وتطبيقات iOS وأندرويد وأنظمة ERP وCRM مخصصة وتصميم UI/UX للمؤسسات الطموحة.',
   },
   brand: {
     name: 'Ghawadi',

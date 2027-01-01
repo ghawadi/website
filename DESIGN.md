@@ -138,11 +138,11 @@ Class naming is component-prefixed (`.hero-*`, `.hw-*`, `.tk-*`, `.md-*`, `.pm-*
 
 | Value | Source of truth | Persistence | Side effects |
 | --- | --- | --- | --- |
-| `lang`, `dir`, `isRTL` | `<html lang>` set by inline bootstrap | `localStorage['ghawadi-lang']` | Updates `html.lang`, `html.dir`, `document.title`, description/OG/Twitter meta, `og:locale` |
+| `lang`, `dir`, `isRTL` | Pathname (`/ar/` → Arabic) or `<html lang>` from inline bootstrap | `localStorage['ghawadi-lang']` | Updates `html.lang`, `html.dir`, `document.title`, description/OG/Twitter meta, `og:locale`, self-referencing canonical, `og:url`, and syncs the URL between `/` and `/ar/` |
 | `theme` | `<html data-theme>` set by inline bootstrap | `localStorage['ghawadi-theme']` | Updates `data-theme`, `color-scheme`, `meta[name=theme-color]` |
 | `t` | `dictionaries[lang]` | — | Re-renders all copy, mailto subjects and mockup language |
 
-**First paint:** `index.html` runs a tiny synchronous script before CSS/React. Theme order: saved value → `prefers-color-scheme: light` → dark fallback. Language order: saved value → `navigator.language` starting with `ar` → English. The document title is switched to Arabic early if needed. This prevents theme/language flashes.
+**First paint:** Both HTML shells (`index.html` for `/`, `ar/index.html` for `/ar/`) run a tiny synchronous script before CSS/React and share the same bundle. Theme order: saved value → `prefers-color-scheme: light` → dark fallback. `/` is strictly English; if the saved language or `navigator.language` indicates Arabic, the root script calls `location.replace('/ar/')` (preserving query/hash) before paint. `/ar/` always forces Arabic. `AppContext` derives its initial language from the path (`/ar/` → Arabic, otherwise English) so hydration always matches the prerendered shell; switching language updates the path via `history.replaceState` (`/` ↔ `/ar/`). This prevents theme/language flashes and keeps each language on a crawlable, self-canonical URL.
 
 **Theme toggle:** adds `html.theme-transition` for ~520 ms, which temporarily applies colour transitions across the tree, then removes it so normal motion is unaffected.
 
@@ -193,7 +193,7 @@ Progress buttons under the monitor call `setCurrent(index)` immediately and scro
 
 ### 5.1 Language switching
 
-- Toggling language never reloads the page; React re-renders with the other dictionary. `document.title`, description, OG/Twitter title and locale update immediately. Result sections animate via keyed `SplitText` / scene layers; hero heading remounts with `key={lang}` for a fresh masked reveal when back at the top.
+- Toggling language never reloads the page; React re-renders with the other dictionary and `history.replaceState` swaps the path between `/` and `/ar/` (preserving search/hash). `document.title`, description, canonical, `og:url`, OG/Twitter title and locale update immediately. Result sections animate via keyed `SplitText` / scene layers; hero heading remounts with `key={lang}` for a fresh masked reveal when back at the top. Refreshing or sharing a language URL serves the matching static shell (`/ar/index.html`) with Arabic title/description/JSON-LD already in the HTML.
 - `localStorage['ghawadi-lang']` persists the choice for subsequent visits.
 - Mockup previews (rendered only in Products):
   - **Tahbeer** is always `dir="rtl" lang="ar"` because the product is Arabic-first; UI strings inside it are intentionally Arabic in both site languages.
@@ -323,27 +323,30 @@ A full interactive product would not be appropriate inside a marketing stage; th
 
 ## 11. SEO & metadata
 
-- **Title / description** updated per language in `AppContext`.
-- **Canonical:** `https://ghawadi.com/`.
-- **Open Graph / Twitter:** title, description, 1200×630 `og-image.png` (bilingual card generated from the corrected brand mark, Fontsource faces and neutral service chips — no product names), locale `en_US` / alternate `ar_AR`.
-- **JSON-LD `Organization`:** names (Ghawadi / غوادي), `logo` → `https://ghawadi.com/icon-512.png`, description, contact points for sales & support, `sameAs` GitHub. `owns` product entries are intentionally omitted to keep product names inside the Products section.
-- **Crawl files:** `robots.txt` allows all and points to `sitemap.xml`; sitemap contains the canonical URL.
-- **Icons / PWA:** `favicon.svg`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `site.webmanifest` with standalone display and midnight theme, generated from `brand/favicon.svg` via `npm run icons`.
-- **Noscript:** English + Arabic summary, services and contact emails render without JavaScript.
-- Client-side rendered content is legible to crawlers that execute JS; meta/JSON-LD are present in the static HTML.
+- **Bilingual routes:** English at `/` (`index.html`) and Arabic at `/ar/` (`ar/index.html`), both built by Vite as a multi-page static site sharing one bundle. Each shell ships its own `lang`/`dir`, title, description, canonical (`https://ghawadi.com/` or `https://ghawadi.com/ar/`), `og:url`, `og:locale` and JSON-LD `WebPage`. `AppContext` keeps these in sync on in-page language switching.
+- **Titles / descriptions:** keyword-led and length-conscious per language (`src/i18n.ts` `meta` + both HTML shells). English title: “Ghawadi — Web, Mobile App & Custom Software Development”.
+- **Hreflang:** `en` → `/`, `ar` → `/ar/`, `x-default` → `/` in the HTML `<head>` of both shells and in `sitemap.xml` with `xhtml:link` alternates.
+- **Open Graph / Twitter:** title, description, 1200×630 `og-image.png` (bilingual card generated from the corrected brand mark, Fontsource faces and neutral service chips — no product names), secure URL, dimensions/type/alt, locale `en_US` / `ar_AR` with `og:locale:alternate`.
+- **JSON-LD graph:** `Organization` (`@id #organization`, names Ghawadi / غوادي, logo image, slogan, email, sales & support contact points, `sameAs` GitHub, `hasOfferCatalog` listing the three services as `Offer` → `Service`), `WebSite` (`#website`, bilingual `inLanguage`, publisher), and `WebPage` (`#webpage` / `/ar/#webpage`, `isPartOf`, `about`, `primaryImageOfPage`). Product names are intentionally omitted so they stay inside the Products section.
+- **Crawl files:** `robots.txt` allows all, disallows `/healthz`, points to `sitemap.xml`; sitemap lists both language URLs with `hreflang` alternates and current `lastmod`; `llms.txt` gives assistants a concise services/contact summary. Unknown paths and missing assets return real 404s with a branded `noindex` 404 page; `www.ghawadi.com` 301s to `ghawadi.com`; `/healthz` sends `X-Robots-Tag: noindex`.
+- **Icons / PWA:** `favicon.svg`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `site.webmanifest` with `id`, categories, standalone display and midnight theme, generated from `brand/favicon.svg` via `npm run icons`.
+- **Noscript:** Each shell renders a language-matched summary with `<h1>`, services list, contact emails and a link to the other language without JavaScript.
+- **Build-time SSR prerender:** `npm run build` runs the client build, then a Vite SSR build of `src/entry-server.tsx`, then `scripts/prerender.mjs` renders `<App />` with `renderToString` for `en` and `ar` and injects the full markup into the `#root` of `dist/index.html` and `dist/ar/index.html` (the SSR output directory `dist-ssr/` is deleted afterwards). `main.tsx` calls `hydrateRoot` when `#root` has children (production) and `createRoot` otherwise (dev). `App` starts the intro in a client-only layout effect, `Header` defers the theme-dependent icon until after hydration, and no other component reads browser state during render — so hydration is clean for saved themes and both languages. The full page body, headings, services, products, process and contact content are present in the static HTML without JavaScript execution.
 
 ---
 
 ## 12. Build, caching & security
 
-- **Build output:** `dist/index.html`, hashed JS/CSS/fonts in `dist/assets`, root static files. Hashed assets are safe for immutable caching.
-- **Nginx cache policy:**
-  - `/index.html`: `expires -1` (`no-cache`) so new deployments are picked up.
+- **Build output:** `dist/index.html` (EN), `dist/ar/index.html` (AR) — both with prerendered body markup — hashed JS/CSS/fonts in `dist/assets`, root static files. Hashed assets are safe for immutable caching. `npm run build` = type-check → client build → SSR build (`dist-ssr/`) → prerender injection → cleanup.
+- **Nginx routing & cache policy:**
+  - `/index.html`, `/ar/`, `/ar/index.html`, `/404.html`: `expires -1` (`no-cache`) so new deployments are picked up.
+  - `/` and `/ar/` serve their static shells; `/ar` redirects to `/ar/`; unknown paths return real `404`s with the branded `404.html` (no SPA fallback, since no client-side router exists).
+  - `www.ghawadi.com` → 301 to `https://ghawadi.com`; `/healthz` returns `X-Robots-Tag: noindex`.
   - `/assets/*`: one year + a single `Cache-Control: public, max-age=31536000, immutable` header.
   - Root static assets (`svg`, `png`, `webmanifest`, `xml`, `txt`): seven days; the manifest is served explicitly as `application/manifest+json`.
-  - Missing asset-like paths (`.js`, `.css`, fonts, maps) return real `404`s instead of the SPA shell.
+  - Missing asset-like paths (`.js`, `.css`, fonts, maps) return real `404`s.
 - **Compression:** gzip level 6 for text/CSS/JS/JSON/SVG/woff2 above 1 KB.
-- **Security headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimal, `Cross-Origin-Opener-Policy: same-origin`, and a self-only CSP (`script-src/style-src 'self' 'unsafe-inline'` required by the inline theme bootstrap and Motion inline styles; `img-src 'self' data:` for the inlined SVG mark; `font-src 'self' data:` for the self-hosted faces plus tiny font subsets Vite inlines as data URIs; `connect-src 'self'`; `object-src 'none'`; `frame-ancestors 'self'`). No external requests exist to allow.
+- **Security headers:** `Strict-Transport-Security` (one year, no `includeSubDomains`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` minimal, `Cross-Origin-Opener-Policy: same-origin`, and a self-only CSP (`script-src/style-src 'self' 'unsafe-inline'` required by the inline theme bootstrap and Motion inline styles; `img-src 'self' data:` for the inlined SVG mark; `font-src 'self' data:` for the self-hosted faces plus tiny font subsets Vite inlines as data URIs; `connect-src 'self'`; `object-src 'none'`; `frame-ancestors 'self'`). No external requests exist to allow.
 - **Health check:** `GET /healthz` → `200 ok` (Docker `HEALTHCHECK` + Coolify).
 - **No runtime secrets/env:** static site; the only production concern is DNS/TLS and the Coolify deployment webhook.
 
@@ -375,7 +378,7 @@ Cloudflare DNS (proxied) ──► ghawadi.com  +  www.ghawadi.com
 
 | Decision | Why | Trade-off |
 | --- | --- | --- |
-| Single page, in-place language switch | Instant, app-like bilingual UX with one URL and one deploy | Search engines see one URL; no separate `/ar` routes for language-specific indexing (meta + JSON-LD still expose Arabic identity) |
+| Single page served at `/` and `/ar/` with build-time SSR | Instant, app-like language switch plus separate crawlable URLs, self-canonical shells, hreflang, localized static head/JSON-LD and fully prerendered EN/AR body markup with one deploy | Two HTML shells to keep in sync when head metadata changes; build runs an extra SSR pass; hydration must stay browser-state-safe |
 | CSS custom properties instead of Tailwind | Exact control over the bespoke cinematic look and container-query mockups | More CSS to maintain; documented in STYLE.md |
 | Code-drawn product mockups | Always sharp, theme-independent, localisable, no screenshot drift | Not a pixel-perfect live capture; illustrative recreations |
 | Lenis smooth scrolling | Premium inertial feel that fits the film concept | Must manage scroll locking and anchor offsets; disabled when reduced motion is requested |
@@ -390,7 +393,7 @@ Cloudflare DNS (proxied) ──► ghawadi.com  +  www.ghawadi.com
 ### Possible next steps
 
 - Add privacy-friendly, cookieless analytics behind an explicit consent-free configuration.
-- Add locale-prefixed static routes (`/ar`, `/en`) with `hreflang` if organic Arabic search depth becomes a priority.
+- Add dedicated Arabic/English service pages if deeper organic search coverage is needed.
 - Wire automated Playwright visual regression snapshots into CI.
 - Add a privacy policy page if analytics or a contact backend is introduced later.
 

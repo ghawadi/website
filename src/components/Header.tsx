@@ -13,6 +13,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { CONTACT_EMAIL } from '../i18n';
 import { scrollToId, scrollToTop, setScrollLocked } from '../lib/smoothScroll';
+import { useIsomorphicLayoutEffect } from '../lib/useIsomorphicLayoutEffect';
 import { Brand } from './Logo';
 
 const SECTION_IDS = ['services', 'products', 'process', 'contact'] as const;
@@ -22,7 +23,13 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState<string>('');
+  const [hydrated, setHydrated] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Server prerender assumes the default dark theme; sync the theme-dependent icon
+  // right after hydration so a saved light theme cannot cause a mismatch.
+  useIsomorphicLayoutEffect(() => setHydrated(true), []);
+  const displayTheme = hydrated ? theme : 'dark';
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 28, restDelta: 0.001 });
@@ -167,19 +174,23 @@ export function Header() {
               type="button"
               className="icon-btn theme-toggle"
               onClick={toggleTheme}
-              aria-label={theme === 'dark' ? t.nav.switchToLight : t.nav.switchToDark}
-              title={theme === 'dark' ? t.nav.switchToLight : t.nav.switchToDark}
+              aria-label={displayTheme === 'dark' ? t.nav.switchToLight : t.nav.switchToDark}
+              title={displayTheme === 'dark' ? t.nav.switchToLight : t.nav.switchToDark}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
-                  key={theme}
+                  key={displayTheme}
                   className="icon-swap"
                   initial={{ rotate: -70, opacity: 0, scale: 0.6 }}
                   animate={{ rotate: 0, opacity: 1, scale: 1 }}
                   exit={{ rotate: 70, opacity: 0, scale: 0.6 }}
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  {theme === 'dark' ? <Sun size={18} strokeWidth={1.9} /> : <Moon size={18} strokeWidth={1.9} />}
+                  {displayTheme === 'dark' ? (
+                    <Sun size={18} strokeWidth={1.9} />
+                  ) : (
+                    <Moon size={18} strokeWidth={1.9} />
+                  )}
                 </motion.span>
               </AnimatePresence>
             </button>
